@@ -1,0 +1,510 @@
+:root {
+  --ink: #f8fafc;
+  --panel: #172554;
+  --gold: #facc15;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  background-image:
+    linear-gradient(45deg, #14213d 25%, transparent 25%),
+    linear-gradient(-45deg, #14213d 25%, transparent 25%);
+  background-size: 48px 48px;
+}
+.hub {
+  max-width: 1120px;
+  margin: auto;
+  padding: 32px 20px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 24px;
+  padding: 42px;
+  border: 5px solid #334155;
+  box-shadow: 0 12px 0 #020617;
+  background: linear-gradient(135deg, #1e3a8a, #14532d);
+}
+.badge {
+  display: inline-block;
+  background: #fff;
+  color: #17315f;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font-weight: 900;
+}
+.hero h1 {
+  font-size: clamp(36px, 7vw, 76px);
+  line-height: 0.95;
+  margin: 24px 0 8px;
+  text-shadow: 5px 5px #111827;
+}
+.hero h2 {
+  font-size: clamp(25px, 4vw, 45px);
+  margin: 0;
+  color: #fde047;
+}
+.hero p {
+  font-size: 21px;
+  font-weight: 700;
+  max-width: 640px;
+}
+.big-button {
+  display: inline-grid;
+  place-items: center;
+  width: 104px;
+  height: 78px;
+  background: #22c55e;
+  color: white;
+  text-decoration: none;
+  font-size: 42px;
+  border: 5px solid white;
+  box-shadow: 7px 7px #052e16;
+}
+.button-caption {
+  font-weight: 900;
+  margin: 10px 25px;
+}
+.block-scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 82px;
+  text-align: center;
+  filter: drop-shadow(7px 7px #111827);
+}
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+.world {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 112px;
+  padding: 20px;
+  color: white;
+  text-decoration: none;
+  background: #1e293b;
+  border: 5px solid var(--accent);
+  box-shadow: 7px 7px #020617;
+}
+.world span {
+  font-size: 44px;
+}
+.world strong {
+  font-size: 20px;
+}
+.world i {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  font-size: 24px;
+  color: var(--accent);
+}
+.play main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px;
+}
+.play header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #172554;
+  padding: 10px 18px;
+  border: 4px solid #60a5fa;
+  margin-bottom: 14px;
+}
+.play header a {
+  font-size: 30px;
+  text-decoration: none;
+}
+.play header b {
+  font-size: 24px;
+}
+.play header button {
+  font-size: 30px;
+  background: #fde047;
+  border: 0;
+  padding: 8px 15px;
+}
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.75fr);
+  gap: 14px;
+}
+.game article,
+.game aside {
+  background: #172554;
+  border: 5px solid #334155;
+  padding: 16px;
+  box-shadow: 7px 7px #020617;
+}
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mission > span {
+  font-size: 50px;
+}
+.mission h1 {
+  margin: 0;
+  color: #fde047;
+}
+.mission p {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+.visual-guide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 32px;
+  background: #0f172a;
+  padding: 8px;
+  margin: 10px 0;
+}
+.grid {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 6/5;
+  align-self: start;
+  border: 5px solid #422006;
+  background: #65a30d;
+}
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1/1;
+  border: 1px solid #365314;
+  font-size: clamp(24px, 5vw, 48px);
+}
+.grass-a {
+  background: #4d7c0f;
+}
+.grass-b {
+  background: #65a30d;
+}
+.cell:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14%;
+  background: #854d0e;
+}
+.cell span {
+  z-index: 2;
+  filter: drop-shadow(3px 3px #111);
+}
+.cell.goal > span,
+.cell.mission-item > span {
+  /* Size game pieces from their square, not the viewport. Wide/short screens
+     used to shrink the board while leaving the menorah at its vw-based size. */
+  font-size: min(52cqw, 52cqh);
+  line-height: 1;
+  max-width: 70%;
+  max-height: 70%;
+}
+.cell i {
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  font-size: 18px;
+}
+.cell.lava {
+  background: #dc2626;
+}
+.cell.robot {
+  animation: bob 0.7s infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.controls {
+  text-align: center;
+}
+.controls button,
+.actions button {
+  min-width: 72px;
+  min-height: 64px;
+  font-size: 32px;
+  margin: 5px;
+  background: #334155;
+  color: white;
+  border: 4px solid #94a3b8;
+  box-shadow: 4px 4px #020617;
+}
+.program {
+  direction: ltr;
+  min-height: 76px;
+  padding: 10px;
+  margin: 12px 0;
+  background: #0f172a;
+  border: 3px solid #475569;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-content: center;
+}
+.program-step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+}
+.program-step span {
+  font-size: 28px;
+  line-height: 1;
+}
+.program-step i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: rgba(127, 29, 29, 0.94);
+  font-size: 24px;
+  font-style: normal;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.program-step:hover,
+.program-step:focus-visible {
+  border-color: #fecaca;
+}
+.program-step:hover i,
+.program-step:focus-visible i {
+  opacity: 1;
+  transform: scale(1);
+}
+.program small {
+  font-size: 25px;
+  opacity: 0.6;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.actions #run {
+  background: #16a34a;
+}
+.result {
+  min-height: 62px;
+  margin: 12px 0;
+  padding: 12px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  background: #0f172a;
+}
+.result.good {
+  background: #166534;
+}
+.result.bad {
+  background: #991b1b;
+}
+nav {
+  display: flex;
+  direction: ltr;
+  justify-content: center;
+  gap: 7px;
+}
+nav a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #334155;
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+}
+nav a.on {
+  background: #facc15;
+  color: #172554;
+}
+@media (min-width: 781px) {
+  .play {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .play main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(6px, 1.5vh, 14px);
+  }
+  .play header {
+    flex: 0 0 auto;
+    padding: clamp(4px, 1vh, 10px) 18px;
+    margin-bottom: clamp(6px, 1.4vh, 14px);
+  }
+  .game {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .game article,
+  .game aside {
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(8px, 1.6vh, 16px);
+  }
+  .game article {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .mission > span {
+    font-size: clamp(32px, 6vh, 50px);
+  }
+  .mission h1 {
+    font-size: clamp(20px, 3.5vh, 32px);
+  }
+  .mission p {
+    font-size: clamp(14px, 2.2vh, 18px);
+  }
+  .spoken-row {
+    gap: 8px;
+  }
+  .listen {
+    min-width: clamp(48px, 7vh, 68px);
+    height: clamp(46px, 7vh, 68px);
+    border-radius: 14px;
+    font-size: clamp(20px, 3.5vh, 28px);
+  }
+  .funny {
+    margin: clamp(4px, 1vh, 10px) 0;
+    padding: clamp(4px, 1vh, 9px) 10px;
+  }
+  .funny .listen {
+    min-width: clamp(45px, 6vh, 58px);
+    height: clamp(42px, 6vh, 56px);
+  }
+  .visual-guide {
+    margin: clamp(4px, 1vh, 10px) 0;
+    padding: clamp(3px, 0.8vh, 8px);
+    font-size: clamp(24px, 4vh, 32px);
+  }
+  .grid {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    justify-self: center;
+    align-self: center;
+  }
+  .game aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .controls button,
+  .actions button {
+    min-width: clamp(58px, 8vh, 72px);
+    min-height: clamp(45px, 7vh, 64px);
+    margin: clamp(2px, 0.6vh, 5px);
+    font-size: clamp(24px, 4vh, 32px);
+  }
+  .program {
+    min-height: clamp(50px, 9vh, 76px);
+    margin: clamp(5px, 1.3vh, 12px) 0;
+    padding: clamp(5px, 1vh, 10px);
+  }
+  .result {
+    min-height: clamp(44px, 7vh, 62px);
+    margin: clamp(5px, 1.3vh, 12px) 0;
+    padding: clamp(6px, 1.3vh, 12px);
+  }
+  nav a {
+    width: clamp(31px, 4.5vh, 38px);
+    height: clamp(31px, 4.5vh, 38px);
+  }
+}
+@media (max-width: 780px) {
+  .hero,
+  .game {
+    grid-template-columns: 1fr;
+  }
+  .block-scene {
+    display: none;
+  }
+  .worlds {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hub {
+    padding: 12px;
+  }
+  .hero {
+    padding: 24px;
+  }
+  .game article,
+  .game aside {
+    padding: 10px;
+  }
+  .game aside {
+    order: -1;
+  }
+  .controls button,
+  .actions button {
+    min-height: 54px;
+  }
+  .cell {
+    font-size: 28px;
+  }
+  .program-step i {
+    inset: auto -5px -5px auto;
+    width: 23px;
+    height: 23px;
+    border: 2px solid #fee2e2;
+    border-radius: 50%;
+    font-size: 13px;
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 430px) {
+  .worlds {
+    grid-template-columns: 1fr;
+  }
+  .mission p {
+    font-size: 15px;
+  }
+  .visual-guide {
+    font-size: 25px;
+  }
+  .play header b {
+    font-size: 18px;
+  }
+}

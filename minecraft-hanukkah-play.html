@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>מיינקראפט חנוכה — משחק</title>
+    <link rel="stylesheet" href="css/minecraft-hanukkah.css?v=20261116-single-arrow-delete" />
+    <link rel="stylesheet" href="css/minecraft-hanukkah-v2.css?v=20261116-certificate-overlay" />
+    <style>
+      /* Critical certificate layout: keep it modal even if an older stylesheet is cached. */
+      #lesson-certificate.certificate-screen:not([hidden]) {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 5000 !important;
+        display: grid !important;
+        place-items: center !important;
+        padding: 18px !important;
+        overflow: auto !important;
+        background: rgba(2, 6, 23, 0.92) !important;
+      }
+      body.certificate-open { overflow: hidden !important; }
+      #lesson-certificate .certificate-card {
+        max-height: calc(100dvh - 36px);
+        overflow: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="css/platform-home-link.css" />
+    <script src="js/classroom-storage-scope.js"></script>
+  </head>
+  <body class="play">
+    <main>
+      <header>
+        <a href="minecraft-hanukkah.html">🧱</a><b id="level"></b>
+      </header>
+      <section class="game">
+        <article>
+          <div class="mission">
+            <span id="emoji"></span>
+            <div>
+              <h1 id="title"></h1>
+              <div class="spoken-row">
+                <p id="copy"></p>
+                <button class="listen" id="speak" aria-label="הקראת המשימה">
+                  🔊<small>לשמוע</small>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="funny">
+            <span>💡</span>
+            <p id="joke"></p>
+            <button
+              class="listen joke-listen"
+              id="speak-joke"
+              aria-label="הקראת הידעת"
+            >
+              🔊<small>לשמוע</small>
+            </button>
+          </div>
+          <div class="visual-guide">
+            <span class="mine-hero small" aria-label="דמות בנאי ממיינקראפט"
+              ><i></i></span
+            ><span>➡️</span><span id="item-guide"></span><span>➡️</span
+            ><span id="goal-guide"></span>
+          </div>
+          <div class="grid" id="grid"></div>
+        </article>
+        <aside>
+          <div class="controls">
+            <button data-cmd="up">⬆️</button>
+            <div>
+              <button data-cmd="right">➡️</button
+              ><button data-cmd="down">⬇️</button
+              ><button data-cmd="left">⬅️</button>
+            </div>
+          </div>
+          <div class="program" id="program"></div>
+          <div class="actions">
+            <button id="run">▶️</button><button id="undo">↩️</button
+            ><button id="clear">🗑️</button><button id="hint">💡</button>
+          </div>
+          <div id="result" class="result"></div>
+          <nav id="nav"></nav>
+        </aside>
+      </section>
+    </main>
+    <div id="lesson-certificate" class="certificate-screen" hidden>
+      <section class="certificate-card" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
+        <div class="certificate-sparkles" aria-hidden="true">✨ 🕎 ✨</div>
+        <div class="certificate-label">תעודת אלוף עולם הבלוקים</div>
+        <h2 id="certificate-title">כל הכבוד!</h2>
+        <p>התעודה מוענקת ל־</p>
+        <input id="certificate-name" maxlength="40" autocomplete="name" placeholder="השם שלי" aria-label="שם הילד לתעודה" />
+        <p>על השלמת כל המשימות של</p>
+        <h3 id="certificate-lesson"></h3>
+        <div class="certificate-icons" aria-hidden="true">🏆 🧱 🔥</div>
+        <div class="certificate-actions">
+          <button id="print-certificate" type="button">🖨️ להדפיס תעודה</button>
+          <a id="next-lesson" href="#">➡️ לשיעור הבא</a>
+        </div>
+      </section>
+    </div>
+    <script src="js/minecraft-hanukkah-lessons.js?v=20261116-oil-cave-progression"></script>
+    <script src="js/classroom-session.js?v=20261116-minecraft-hanukkah"></script>
+    <script src="js/minecraft-hanukkah-play.js?v=20261116-failure-sound"></script>
+    <a class="platform-home-link" href="minecraft-hanukkah.html"
+      ><span class="platform-home-icon">🏠</span></a
+    >
+  </body>
+</html>
