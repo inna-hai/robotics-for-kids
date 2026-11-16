@@ -1,6 +1,6 @@
-const VERSION = '20261020-2';
+const VERSION = '20261112-time-machine-1';
 const CACHE_NAME = `sisi-offline-${VERSION}`;
-const MINECRAFT_VERSION = '20261020-2';
+const MINECRAFT_VERSION = '20261109-5';
 const MINECRAFT_CACHE_NAME = `minecraft-offline-${MINECRAFT_VERSION}`;
 const QUEUE_DB = 'sisi-offline-progress';
 const QUEUE_STORE = 'requests';
@@ -16,6 +16,8 @@ const PACK_URLS = [
   '/js/quick-classroom-embed.js', '/js/classroom-storage-scope.js',
   '/js/classroom-session.js', '/js/course-certificate.js', '/js/feedback-widget.js',
   '/js/clear-lesson-solution.js',
+  '/time-machine.html', '/time-machine-play.html', '/css/time-machine.css',
+  '/js/time-machine-lessons.js', '/js/time-machine-play.js',
   ...LESSONS.flatMap(name => [
     `/${name}.html`, `/${name}-play.html`, `/css/${name}.css`,
     `/js/${name}-lessons.js`, `/js/${name}-play.js`,

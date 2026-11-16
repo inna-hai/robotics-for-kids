@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>פלטפורמת לומדות טכנולוגיה</title>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    if (location.hostname.replace(/^www\./, '') === 'robotics.hai.tech') {
+      document.documentElement.classList.add('robotics-agent-home');
+    }
+  </script>
   <style>
     :root {
       --ink: #102033;
@@ -144,6 +149,14 @@
       gap: 10px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, .05);
       overflow: hidden;
+    }
+    .robotics-agent-home .entry-gateway {
+      display: none !important;
+    }
+    .robotics-agent-home #active-courses .featured-course {
+      grid-column: 1 / -1;
+      justify-self: start;
+      width: calc((100% - 28px) / 3);
     }
     .course-media {
       margin: -16px -16px 2px;
@@ -373,6 +386,9 @@
 
     @media (max-width: 980px) {
       .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .robotics-agent-home #active-courses .featured-course {
+        width: calc((100% - 14px) / 2);
+      }
       .entry-grid,
       .entry-fields { grid-template-columns: 1fr; }
     }
@@ -382,6 +398,9 @@
       .brand-logo { width: 138px; height: 52px; }
       .nav { display: none; }
       .cards { grid-template-columns: 1fr; }
+      .robotics-agent-home #active-courses .featured-course {
+        width: 100%;
+      }
       .group-head { display: block; }
       .course { min-height: 0; }
       .actions .btn { flex: 1 1 100%; }
@@ -394,8 +413,9 @@
       <div class="top">
         <div class="brand"><span class="brand-logo"><img src="assets/brand/hai-tech-logo-transparent.webp" alt="דרך ההייטק"></span><span>robotics15 · מרכז הלומדות</span></div>
         <nav class="nav">
-          <a href="#active-courses">קורסים פעילים</a>
+          <a href="#active-courses">כל הלומדות</a>
           <a href="#classroom-login">כניסת כיתה</a>
+          <a href="teacher-classrooms.html">ניהול למדריכים</a>
           <a href="ort-courses.html">קורסי אורט</a>
           <a href="omer-courses.html">עומר הנביעה</a>
           <a href="#cyber-city">סייבר</a>
@@ -408,7 +428,7 @@
       <div class="kicker">robotics15 · סביבת הלמידה של hai.tech</div>
       <h1>לומדות תכנות ורובוטיקה לילדים</h1>
       <p>בחרו קורס פעיל והתחילו לעבוד מיד: סנסי, סיסי, Minecraft, WebCode, Python, רחפנים ועוד סביבות למידה לילדים.</p>
-      <div class="actions" style="margin-top:18px"><a class="btn" href="#classroom-login">כניסת כיתה / מורה</a><a class="btn secondary" href="sisi.html">פתחו את סיסי</a></div>
+      <div class="actions hero-actions" style="margin-top:18px"><a class="btn" href="#classroom-login">כניסת תלמידים לכיתה</a><a class="btn secondary" href="sisi.html">פתחו את סיסי</a></div>
     </div>
   </header>
 
@@ -470,11 +490,11 @@
             </form>
           </article>
           <article class="entry-panel teacher">
-            <h3>אני מורה</h3>
-            <p>יצירת חשבון מורה, פתיחת כיתה חדשה, בחירת לומדה וקבלת קוד לתלמידים.</p>
+            <h3>אני מדריך/ה</h3>
+            <p>ניהול כל הכיתות במקום אחד: פתיחת שיעורים, תלמידים וקודים, מעקב כיתה והגדרות.</p>
             <div class="actions">
-              <a class="btn" href="quick-classroom.html">כניסת מורה / פתיחת כיתה</a>
-              <a class="btn secondary" href="quick-classroom.html">ניהול הכיתות שלי</a>
+              <a class="btn" href="teacher-classrooms.html">כניסה לניהול הכיתות שלי</a>
+              <a class="btn secondary" href="quick-classroom.html">פתיחת כיתה מהירה</a>
             </div>
           </article>
         </div>
@@ -488,6 +508,14 @@
           </div>
         </div>
         <div class="cards">
+          <article class="course" id="html-studio" style="--a:#6d28d9;--b:#06b6d4">
+            <div class="course-top"><span class="icon">&lt;/&gt;</span><div class="badges"><span class="badge ready">פעיל</span><span class="badge">HTML</span><span class="badge">לומדה חדשה</span></div></div>
+            <h3>HTML סטודיו</h3>
+            <p>שיעור אינטראקטיבי לילדים: לומדים תגיות HTML ואנגלית, כותבים קוד אמיתי ובונים אתר עם כותרות, פסקאות, תמונות ורשימות.</p>
+            <div class="meta"><span>14 משימות</span><span>קוד אמיתי</span><span>פרויקט + בונוס</span></div>
+            <div class="actions"><a class="btn" href="html-studio-lesson-1.html">פתחו לומדה</a><a class="btn secondary" href="quick-classroom.html?course=html-studio">פתיחת כיתה ומעקב</a></div>
+          </article>
+
           <article class="course" style="--a:#2563eb;--b:#06b6d4">
             <div class="course-media preview-video">
               <video autoplay muted loop playsinline preload="metadata" aria-label="הצצה לקורס סנסי בעיר החכמה">
@@ -498,7 +526,7 @@
             <h3>סנסי בעיר החכמה</h3>
             <p>15 שיעורי Blockly, חיישנים ומשימות עיר חכמה בסימולטור.</p>
             <div class="meta"><span>15 שיעורים</span><span>חיישנים</span><span>Blockly</span></div>
-            <div class="actions"><a class="btn" href="sensi-city.html?lesson=1">פתחו לומדה</a><a class="btn secondary" href="smart-city.html">דף קורס</a></div>
+            <div class="actions"><a class="btn" href="sensi-city.html?lesson=1">פתחו לומדה</a></div>
           </article>
 
           <article class="course" style="--a:#ec4899;--b:#8b5cf6">
@@ -508,10 +536,43 @@
               </video>
             </div>
             <div class="course-top"><div class="badges"><span class="badge ready">פעיל</span><span class="badge">צעירים</span></div></div>
-            <h3>סדרת סיסי לכיתות ב׳</h3>
+            <h3>סדרת סיסי</h3>
             <p>15 שיעורים של חשיבה אלגוריתמית דרך סיפור, רצפים, תנאים ומשימות משחקיות.</p>
             <div class="meta"><span>15 שיעורים</span><span>כיתות ב׳</span><span>סדרה מלאה</span></div>
             <div class="actions"><a class="btn" href="classroom-entry.html?next=sisi.html">פתחו מרכז</a><a class="btn secondary" href="finale.html">שיעור שיא</a></div>
+          </article>
+
+          <article class="course" style="--a:#16a34a;--b:#854d0e">
+            <div class="course-media preview-video" aria-label="הצצה למשחק מיינקראפט חנוכה">
+              <img src="marketing/minecraft-hanukkah-gameplay.gif?v=20261116-1" alt="דמות מיינקראפט מתקדמת במשימת חנוכה בעולם הבלוקים" loading="lazy">
+            </div>
+            <div class="course-top"><div class="badges"><span class="badge ready">חדש</span><span class="badge">צעירים</span><span class="badge">ללא צורך בקריאה</span></div></div>
+            <h3>מיינקראפט חנוכה — הרפתקת הבלוקים</h3>
+            <p>הרפתקת חנוכה בסגנון מיינקראפט עם דמות בלוקים, משימות חזותיות, הקראה מוקלטת ותעודה בסיום כל שיעור.</p>
+            <div class="meta"><span>6 עולמות</span><span>36 משימות</span><span>כיתות א׳–ג׳</span></div>
+            <div class="actions"><a class="btn" href="minecraft-hanukkah.html">פתחו לומדה</a><a class="btn secondary" href="quick-classroom.html?course=minecraft-hanukkah">פתיחת כיתה ומעקב</a></div>
+          </article>
+
+          <article class="course" style="--a:#1d4ed8;--b:#f59e0b">
+            <div class="course-media" style="display:grid;place-items:center;background:linear-gradient(135deg,#172554,#312e81 58%,#b45309);font-size:clamp(48px,7vw,78px);letter-spacing:10px" aria-label="סיסי ואור החנוכה">
+              <span aria-hidden="true">🕯️🕎✨</span>
+            </div>
+            <div class="course-top"><div class="badges"><span class="badge ready">חדש</span><span class="badge">צעירים</span><span class="badge">קריאה ותכנות</span></div></div>
+            <h3>סיסי ואור החנוכה</h3>
+            <p>מסע חנוכה משחקי עם מבוכים, רצפי פקודות, מילים מנוקדות ואתגרי קריאה קצרים.</p>
+            <div class="meta"><span>6 שיעורים</span><span>36 משימות</span><span>כיתות א׳–ג׳</span></div>
+            <div class="actions"><a class="btn" href="hanukkah.html">פתחו לומדה</a><a class="btn secondary" href="hanukkah-play.html?lesson=1&amp;mission=1">התחילו לשחק</a></div>
+          </article>
+
+          <article class="course" style="--a:#8b5cf6;--b:#22d3ee">
+            <div class="course-media" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#7c3aed 0 20%,#172554 22% 48%,#071225 70%);font-size:clamp(48px,7vw,82px);letter-spacing:8px" aria-label="סיסי ומכונת הזמן">
+              <span aria-hidden="true">🦖⏳✨</span>
+            </div>
+            <div class="course-top"><div class="badges"><span class="badge ready">חדש</span><span class="badge">צעירים</span><span class="badge">חשיבה ותכנות</span></div></div>
+            <h3>סיסי ומכונת הזמן</h3>
+            <p>מסע בין תקופות עם סיסי: דינוזאורים, פירמידות, אבירים, פיראטים ועיר העתיד — דרך תכנון מסלולים ופקודות.</p>
+            <div class="meta"><span>6 עולמות</span><span>36 משימות</span><span>כיתות א׳–ג׳</span></div>
+            <div class="actions"><a class="btn" href="time-machine.html">פתחו לומדה</a><a class="btn secondary" href="quick-classroom.html?course=time-machine">פתיחת כיתה ומעקב</a></div>
           </article>
 
           <article class="course" style="--a:#ea580c;--b:#facc15">
@@ -681,6 +742,7 @@
             <div class="meta"><span>16 מפגשים</span><span>4 אתגרים</span><span>סרטוני פתיחה</span></div>
             <div class="actions"><a class="btn" href="classroom-entry.html?next=craftom-school%2Fpreview%2Findex.html">פתחו לומדה</a></div>
           </article>
+
         </div>
       </section>
 
@@ -779,6 +841,31 @@
 
   <footer class="footer">פלטפורמת לומדות טכנולוגיה · hai.tech</footer>
   <script>
+    function setupAgentOnlyHome(){
+      if (!document.documentElement.classList.contains('robotics-agent-home')) return;
+      const activeCourses = document.querySelector('#active-courses .cards');
+      const agentCourse = document.getElementById('craftom-grade7');
+      if (activeCourses && agentCourse) {
+        agentCourse.classList.add('featured-course');
+        activeCourses.prepend(agentCourse);
+      }
+      const navLinks = document.querySelectorAll('.nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === '#classroom-login') {
+          link.setAttribute('href', '#craftom-grade7');
+          link.textContent = "אקדמיית ה-Agent";
+        }
+        if (link.textContent.trim() === 'Craftom ז׳') {
+          link.remove();
+        }
+      });
+      const heroActions = document.querySelector('.hero-actions');
+      if (heroActions) {
+        heroActions.innerHTML = '<a class="btn" href="#craftom-grade7">אקדמיית ה-Agent</a><a class="btn secondary" href="craftom-agent-lesson1-slides.html">מצגת שיעור 1</a>';
+      }
+    }
+    setupAgentOnlyHome();
+
     function setHomeStudentStatus(text, bad = false){
       const status = document.getElementById('homeStudentStatus');
       if(!status) return;

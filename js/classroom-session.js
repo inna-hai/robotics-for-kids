@@ -4,9 +4,13 @@
     if (/craftom-(school|minecraft|agent)/.test(pathname)) return 'craftom-agent';
     if (/python-turtle/.test(pathname)) return 'python-turtle';
     if (/webcode/.test(pathname)) return 'webcode';
+    if (/html-studio/.test(pathname)) return 'html-studio';
+    if (/^minecraft-hanukkah(?:-|\.|\/)/.test(pathname)) return 'minecraft-hanukkah';
     if (/minecraft/.test(pathname)) return 'minecraft';
     if (/sensi-city|smart-city/.test(pathname)) return 'sensi-city';
     if (/future-architects/.test(pathname)) return 'future-architects';
+    if (/^hanukkah(?:-|\.|\/)/.test(pathname)) return 'hanukkah';
+    if (/^time-machine(?:-|\.|\/)/.test(pathname)) return 'time-machine';
     if (/^(sisi|space|music|ocean|park|garden|factory|kitchen|cinema|detective|dino|art|weather|mail|escape|finale)(-|\.|\/)/.test(pathname)) return 'sisi';
     return '';
   })();
@@ -26,10 +30,14 @@
 
   function storagePrefixes() {
     if (courseId === 'webcode') return ['webcodeLessonState:', 'webcodeScoreState:', 'webcodeLastLocation:'];
+    if (courseId === 'html-studio') return ['htmlStudioLesson1'];
     if (courseId === 'python-turtle') return ['pythonTurtle', 'python-turtle', 'turtle', 'pyTurtle'];
     if (courseId === 'sensi-city') return ['sensi', 'smart-city'];
     if (courseId === 'minecraft') return ['minecraft'];
     if (courseId === 'sisi') return ['sisi-progress:', 'sisi-mission-', 'sisi-course-'];
+    if (courseId === 'hanukkah') return ['hanukkah-progress-'];
+    if (courseId === 'minecraft-hanukkah') return ['minecraft-hanukkah-progress-'];
+    if (courseId === 'time-machine') return ['time-machine-progress-'];
     if (courseId === 'future-architects') return ['future-architects', 'omer-future-craftom-student-'];
     return [];
   }
@@ -54,14 +62,25 @@
   function restoreStorageSnapshots(rows = []) {
     if (!classroomStudent || !Array.isArray(rows)) return;
     restoringFromServer = true;
-    clearCourseStorage();
     const seen = new Set();
     rows.forEach(row => {
       const metadata = row?.metadata || {};
       const key = metadata.storageKey;
       if (!ownsStorageKey(key) || seen.has(key)) return;
       seen.add(key);
-      try { nativeSetItem.call(localStorage, key, String(metadata.storageValue || '')); } catch {}
+      try {
+        const serverValue = String(metadata.storageValue || '');
+        const localValue = nativeGetItem.call(localStorage, key);
+        let keepLocal = false;
+        if (localValue) {
+          try {
+            const localSavedAt = Number(JSON.parse(localValue)?.savedAt || 0);
+            const serverSavedAt = Number(JSON.parse(serverValue)?.savedAt || 0);
+            keepLocal = localSavedAt > serverSavedAt;
+          } catch {}
+        }
+        if (!keepLocal) nativeSetItem.call(localStorage, key, serverValue);
+      } catch {}
     });
     restoringFromServer = false;
   }
@@ -243,7 +262,7 @@
     save(detail).catch(() => {});
   });
 
-  restoreStorageSnapshots(bootstrap.progress || []);
+  restoreStorageSnapshots(window.__HAI_CLASSROOM_STATE || []);
 
   request('/api/classroom/me').then((me) => {
     classroomIdentityLoaded = true;

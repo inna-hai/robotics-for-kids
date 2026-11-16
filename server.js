@@ -27,7 +27,7 @@ const SUBSCRIPTION_GATE_OPEN_HOSTS = new Set(
     .map(host => host.trim().toLowerCase().replace(/\.$/, ''))
     .filter(Boolean)
 );
-const CLASSROOM_COURSE_IDS = ['sensi-city', 'sisi', 'python-turtle', 'webcode', 'minecraft', 'craftom-agent', 'future-architects'];
+const CLASSROOM_COURSE_IDS = ['sensi-city', 'sisi', 'hanukkah', 'minecraft-hanukkah', 'time-machine', 'python-turtle', 'webcode', 'html-studio', 'minecraft', 'craftom-agent', 'future-architects', 'cyber-city'];
 const CLASSROOM_COURSES = new Set(CLASSROOM_COURSE_IDS);
 const CLASSROOM_COURSE_SQL_LIST = CLASSROOM_COURSE_IDS.map(courseId => `'${courseId}'`).join(', ');
 const CLASSROOM_LOGIN_WINDOW_MS = 10 * 60 * 1000;
@@ -123,6 +123,7 @@ const KUGEL_WORLD_OPEN_TIMEOUT_MS = kugelOperationDeadline('KUGEL_TEST_WORLD_OPE
 const KUGEL_WORLD_CLOSE_TIMEOUT_MS = kugelOperationDeadline('KUGEL_TEST_WORLD_CLOSE_TIMEOUT_MS', KUGEL_MONITOR_PROVIDER_CLOSE_MAX_MS);
 const KUGEL_LIVE_COMMAND_TIMEOUT_MS = kugelOperationDeadline('KUGEL_TEST_LIVE_COMMAND_TIMEOUT_MS', KUGEL_MONITOR_PROVIDER_LIVE_MAX_MS);
 const KUGEL_WORLD_STATE_TIMEOUT_MS = kugelOperationDeadline('KUGEL_TEST_WORLD_STATE_TIMEOUT_MS', KUGEL_MONITOR_PROVIDER_STATE_MAX_MS);
+const KUGEL_MONITOR_STATUS_CACHE_MS = Math.max(1000, Number(process.env.KUGEL_MONITOR_STATUS_CACHE_MS) || 5000);
 const KUGEL_RECONCILE_GRACE_MS = process.env.NODE_ENV === 'test'
   ? Math.max(25, Number(process.env.KUGEL_TEST_RECONCILE_GRACE_MS) || 1000)
   : 15 * 1000;
@@ -131,6 +132,7 @@ const KUGEL_RECONCILE_INTERVAL_MS = process.env.NODE_ENV === 'test'
   : 30 * 1000;
 const kugelActionWindows = new Map();
 const kugelEventCache = new Map();
+const kugelMonitorStatusCache = new Map();
 const kugelMonitorMutationQueues = new Map();
 const KUGEL_LESSON_ZERO = Object.freeze({
   id: 0,
@@ -512,12 +514,12 @@ function createClassroomCoursesTable(db) {
 }
 
 function migrateClassroomCourseChecks(db) {
-  const migrationKey = 'classroom-course-checks-future-architects-v1';
+  const migrationKey = 'classroom-course-checks-cyber-city-v1';
   if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
   const allowed = new Set(CLASSROOM_COURSE_IDS);
   const rebuildTable = (tableName, legacyName, createTable, columns) => {
     const table = db.prepare('SELECT sql FROM sqlite_master WHERE type = ? AND name = ?').get('table', tableName);
-    if (!table || String(table.sql || '').includes("'future-architects'")) return;
+    if (!table || String(table.sql || '').includes("'cyber-city'")) return;
     db.prepare(`ALTER TABLE ${tableName} RENAME TO ${legacyName}`).run();
     createTable(db);
     const legacyRows = db.prepare(`SELECT ${columns.join(', ')} FROM ${legacyName}`).all();
@@ -533,13 +535,13 @@ function migrateClassroomCourseChecks(db) {
   };
   rebuildTable(
     'teacher_courses',
-    'teacher_courses_before_future_architects',
+    'teacher_courses_before_cyber_city',
     createTeacherCoursesTable,
     ['teacher_id', 'course_id', 'created_at'],
   );
   rebuildTable(
     'classroom_courses',
-    'classroom_courses_before_future_architects',
+    'classroom_courses_before_cyber_city',
     createClassroomCoursesTable,
     ['classroom_id', 'course_id', 'created_at'],
   );
@@ -547,6 +549,96 @@ function migrateClassroomCourseChecks(db) {
   db.prepare('CREATE INDEX IF NOT EXISTS idx_classroom_courses_classroom ON classroom_courses(classroom_id)').run();
   db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)')
     .run(migrationKey, new Date().toISOString());
+}
+
+function migrateHtmlStudioCourseChecks(db) {
+  const migrationKey = 'classroom-course-checks-html-studio-v1';
+  if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
+  const rebuildTable = (tableName, legacyName, createTable, columns) => {
+    db.prepare(`ALTER TABLE ${tableName} RENAME TO ${legacyName}`).run();
+    createTable(db);
+    const rows = db.prepare(`SELECT ${columns.join(', ')} FROM ${legacyName}`).all();
+    const insert = db.prepare(`
+      INSERT INTO ${tableName} (${columns.join(', ')})
+      VALUES (${columns.map(() => '?').join(', ')})
+    `);
+    for (const row of rows) insert.run(...columns.map(column => row[column]));
+    db.prepare(`DROP TABLE ${legacyName}`).run();
+  };
+  rebuildTable('teacher_courses', 'teacher_courses_before_html_studio', createTeacherCoursesTable, ['teacher_id', 'course_id', 'created_at']);
+  rebuildTable('classroom_courses', 'classroom_courses_before_html_studio', createClassroomCoursesTable, ['classroom_id', 'course_id', 'created_at']);
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_teacher_courses_teacher ON teacher_courses(teacher_id)').run();
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_classroom_courses_classroom ON classroom_courses(classroom_id)').run();
+  db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, new Date().toISOString());
+}
+
+function migrateTimeMachineCourseChecks(db) {
+  const migrationKey = 'classroom-course-checks-time-machine-v1';
+  if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
+  const rebuildTable = (tableName, legacyName, createTable, columns) => {
+    db.prepare(`ALTER TABLE ${tableName} RENAME TO ${legacyName}`).run();
+    createTable(db);
+    const rows = db.prepare(`SELECT ${columns.join(', ')} FROM ${legacyName}`).all();
+    const insert = db.prepare(`INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`);
+    for (const row of rows) insert.run(...columns.map(column => row[column]));
+    db.prepare(`DROP TABLE ${legacyName}`).run();
+  };
+  rebuildTable('teacher_courses', 'teacher_courses_before_time_machine', createTeacherCoursesTable, ['teacher_id', 'course_id', 'created_at']);
+  rebuildTable('classroom_courses', 'classroom_courses_before_time_machine', createClassroomCoursesTable, ['classroom_id', 'course_id', 'created_at']);
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_teacher_courses_teacher ON teacher_courses(teacher_id)').run();
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_classroom_courses_classroom ON classroom_courses(classroom_id)').run();
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT OR IGNORE INTO teacher_courses (teacher_id, course_id, created_at)
+    SELECT teacher_id, 'time-machine', ? FROM teacher_courses WHERE course_id = 'sisi'
+  `).run(now);
+  db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, now);
+}
+
+function migrateHanukkahCourseChecks(db) {
+  const migrationKey = 'classroom-course-checks-hanukkah-v1';
+  if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
+  const rebuildTable = (tableName, legacyName, createTable, columns) => {
+    db.prepare(`ALTER TABLE ${tableName} RENAME TO ${legacyName}`).run();
+    createTable(db);
+    const rows = db.prepare(`SELECT ${columns.join(', ')} FROM ${legacyName}`).all();
+    const insert = db.prepare(`INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`);
+    for (const row of rows) insert.run(...columns.map(column => row[column]));
+    db.prepare(`DROP TABLE ${legacyName}`).run();
+  };
+  rebuildTable('teacher_courses', 'teacher_courses_before_hanukkah', createTeacherCoursesTable, ['teacher_id', 'course_id', 'created_at']);
+  rebuildTable('classroom_courses', 'classroom_courses_before_hanukkah', createClassroomCoursesTable, ['classroom_id', 'course_id', 'created_at']);
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_teacher_courses_teacher ON teacher_courses(teacher_id)').run();
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_classroom_courses_classroom ON classroom_courses(classroom_id)').run();
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT OR IGNORE INTO teacher_courses (teacher_id, course_id, created_at)
+    SELECT teacher_id, 'hanukkah', ? FROM teacher_courses WHERE course_id = 'sisi'
+  `).run(now);
+  db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, now);
+}
+
+function migrateMinecraftHanukkahCourseChecks(db) {
+  const migrationKey = 'classroom-course-checks-minecraft-hanukkah-v1';
+  if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
+  const rebuildTable = (tableName, legacyName, createTable, columns) => {
+    db.prepare(`ALTER TABLE ${tableName} RENAME TO ${legacyName}`).run();
+    createTable(db);
+    const rows = db.prepare(`SELECT ${columns.join(', ')} FROM ${legacyName}`).all();
+    const insert = db.prepare(`INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`);
+    for (const row of rows) insert.run(...columns.map(column => row[column]));
+    db.prepare(`DROP TABLE ${legacyName}`).run();
+  };
+  rebuildTable('teacher_courses', 'teacher_courses_before_minecraft_hanukkah', createTeacherCoursesTable, ['teacher_id', 'course_id', 'created_at']);
+  rebuildTable('classroom_courses', 'classroom_courses_before_minecraft_hanukkah', createClassroomCoursesTable, ['classroom_id', 'course_id', 'created_at']);
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_teacher_courses_teacher ON teacher_courses(teacher_id)').run();
+  db.prepare('CREATE INDEX IF NOT EXISTS idx_classroom_courses_classroom ON classroom_courses(classroom_id)').run();
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT OR IGNORE INTO teacher_courses (teacher_id, course_id, created_at)
+    SELECT teacher_id, 'minecraft-hanukkah', ? FROM teacher_courses WHERE course_id = 'sisi'
+  `).run(now);
+  db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, now);
 }
 
 function migrateAndVerifyClassroomAdminSessions(db) {
@@ -1361,6 +1453,16 @@ function openSummerDb() {
       PRIMARY KEY (classroom_id, course_id, lesson_id)
     );
 
+    CREATE TABLE IF NOT EXISTS classroom_course_lesson_limits (
+      classroom_id TEXT NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+      course_id TEXT NOT NULL,
+      max_lesson INTEGER NOT NULL CHECK (max_lesson BETWEEN 1 AND 30),
+      updated_by_teacher_id TEXT REFERENCES classroom_teachers(id) ON DELETE SET NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (classroom_id, course_id)
+    );
+
     CREATE TABLE IF NOT EXISTS kugel_minecraft_compound_assignments (
       id TEXT PRIMARY KEY,
       monitor_server_name TEXT NOT NULL,
@@ -1460,6 +1562,10 @@ function openSummerDb() {
   });
   migrateCredentialSchema.immediate();
   db.transaction(() => migrateClassroomCourseChecks(db)).immediate();
+  db.transaction(() => migrateHtmlStudioCourseChecks(db)).immediate();
+  db.transaction(() => migrateTimeMachineCourseChecks(db)).immediate();
+  db.transaction(() => migrateHanukkahCourseChecks(db)).immediate();
+  db.transaction(() => migrateMinecraftHanukkahCourseChecks(db)).immediate();
   db.transaction(() => cleanupExpiredMinecraftVerificationRequests(db)).immediate();
   try { db.prepare('ALTER TABLE student_progress ADD COLUMN child_id TEXT REFERENCES summer_children(id) ON DELETE CASCADE').run(); } catch {}
   try { db.prepare('ALTER TABLE classroom_students ADD COLUMN minecraft_player_name TEXT').run(); } catch {}
@@ -1596,6 +1702,19 @@ function openSummerDb() {
     db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, migrationTime);
   });
   migrateLegacyTeacherCourses();
+  const grantHtmlStudioToTeachers = db.transaction(() => {
+    const migrationKey = 'teacher-html-studio-entitlement-v2';
+    if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
+    const now = new Date().toISOString();
+    db.prepare(`
+      INSERT OR IGNORE INTO teacher_courses (teacher_id, course_id, created_at)
+      SELECT t.id, 'html-studio', ? FROM classroom_teachers t
+      JOIN teacher_courses webcode ON webcode.teacher_id = t.id AND webcode.course_id = 'webcode'
+      WHERE t.archived_at IS NULL AND t.disabled_at IS NULL
+    `).run(now);
+    db.prepare('INSERT INTO classroom_migrations (migration_key, applied_at) VALUES (?, ?)').run(migrationKey, now);
+  });
+  grantHtmlStudioToTeachers();
   const migrateMinecraftPlayerIndex = db.transaction(() => {
     const migrationKey = 'minecraft-player-nocase-index-v1';
     if (db.prepare('SELECT 1 FROM classroom_migrations WHERE migration_key = ?').get(migrationKey)) return;
@@ -2386,12 +2505,23 @@ function classroomAdminCodeMatches(value) {
   return crypto.timingSafeEqual(provided, expected);
 }
 
+function classroomClientAddress(req) {
+  if (KUGEL_HTTPS_REVERSE_PROXY) {
+    const forwardedFor = String(req.headers['x-forwarded-for'] || '')
+      .split(',')
+      .map(value => value.trim())
+      .find(Boolean);
+    if (forwardedFor) return forwardedFor.slice(0, 80);
+  }
+  return String(req.socket.remoteAddress || 'unknown').slice(0, 80);
+}
+
 function classroomLoginKey(req, role, identifier) {
-  return `${role}:${req.socket.remoteAddress || 'unknown'}:${String(identifier || '').toLowerCase()}`;
+  return `${role}:${classroomClientAddress(req)}:${String(identifier || '').toLowerCase()}`;
 }
 
 function classroomSourceKey(req, role) {
-  return `${role}:source:${req.socket.remoteAddress || 'unknown'}`;
+  return `${role}:source:${classroomClientAddress(req)}`;
 }
 
 function classroomIdentityKey(role, identifier) {
@@ -2730,8 +2860,8 @@ function generateTemporaryTeacherPassword() {
 }
 
 async function deliverClassroomCredentialEmail(recipient, subject, code) {
-  const allowedSubjects = new Set(['הזמנה להוראה ב־HaiTech', 'קוד גישה לניהול HaiTech', 'קישורי כיתת WebCode']);
-  if (!allowedSubjects.has(subject)) return 'failed';
+  const allowedSubjects = new Set(['הזמנה להוראה ב־HaiTech', 'קוד גישה לניהול HaiTech']);
+  if (!allowedSubjects.has(subject) && !/^קישורי כית(?:ת|ות) .{2,80}$/.test(subject)) return 'failed';
   const command = String(process.env.ROBOTICS_CREDENTIAL_MAILER || '').trim();
   if (process.env.NODE_ENV === 'test' && !command) return 'sent';
   if (!command || command.includes('\0')) return 'failed';
@@ -2956,6 +3086,10 @@ function classroomCourses(db, classroomId) {
 }
 
 function classroomHasCourse(db, classroomId, courseId) {
+  if (courseId === 'time-machine') {
+    return Boolean(db.prepare("SELECT 1 FROM classroom_courses WHERE classroom_id = ? AND course_id IN ('time-machine', 'sisi') LIMIT 1")
+      .get(classroomId));
+  }
   return Boolean(db.prepare('SELECT 1 FROM classroom_courses WHERE classroom_id = ? AND course_id = ?')
     .get(classroomId, courseId));
 }
@@ -2967,6 +3101,10 @@ function teacherCourses(db, teacherId) {
 }
 
 function teacherHasCourse(db, teacherId, courseId) {
+  if (courseId === 'time-machine') {
+    return Boolean(db.prepare("SELECT 1 FROM teacher_courses WHERE teacher_id = ? AND course_id IN ('time-machine', 'sisi') LIMIT 1")
+      .get(teacherId));
+  }
   return Boolean(db.prepare('SELECT 1 FROM teacher_courses WHERE teacher_id = ? AND course_id = ?')
     .get(teacherId, courseId));
 }
@@ -2977,17 +3115,20 @@ function teacherCanAssignCourses(db, teacherId, courseIds) {
 }
 
 function replaceTeacherCourses(db, teacherId, courseIds) {
+  const effectiveCourseIds = courseIds.includes('webcode') && !courseIds.includes('html-studio')
+    ? [...courseIds, 'html-studio']
+    : courseIds;
   const now = new Date().toISOString();
   db.prepare('DELETE FROM teacher_courses WHERE teacher_id = ?').run(teacherId);
   const insert = db.prepare('INSERT INTO teacher_courses (teacher_id, course_id, created_at) VALUES (?, ?, ?)');
-  for (const courseId of courseIds) insert.run(teacherId, courseId, now);
-  if (courseIds.length) {
-    const placeholders = courseIds.map(() => '?').join(', ');
+  for (const courseId of effectiveCourseIds) insert.run(teacherId, courseId, now);
+  if (effectiveCourseIds.length) {
+    const placeholders = effectiveCourseIds.map(() => '?').join(', ');
     db.prepare(`
       DELETE FROM classroom_courses
       WHERE classroom_id IN (SELECT id FROM classrooms WHERE teacher_id = ?)
         AND course_id NOT IN (${placeholders})
-    `).run(teacherId, ...courseIds);
+    `).run(teacherId, ...effectiveCourseIds);
   } else {
     db.prepare('DELETE FROM classroom_courses WHERE classroom_id IN (SELECT id FROM classrooms WHERE teacher_id = ?)').run(teacherId);
   }
@@ -3193,14 +3334,19 @@ function createClassroomStudentWithLoginCode(db, classroomId, name) {
 const WEBCODE_QUICK_TEACHER_EMAIL = 'webcode-quick-teacher@hai.tech.local';
 const WEBCODE_MARKER_COLORS = new Set(['blue', 'green', 'yellow', 'pink', 'purple', 'orange']);
 const WEBCODE_MARKER_SHAPES = new Set(['circle', 'star', 'square', 'heart', 'triangle', 'diamond']);
-const QUICK_CLASS_COURSE_IDS = ['webcode', 'python-turtle', 'sensi-city', 'sisi', 'minecraft', 'future-architects'];
+const QUICK_CLASS_COURSE_IDS = ['webcode', 'html-studio', 'python-turtle', 'sensi-city', 'sisi', 'hanukkah', 'minecraft-hanukkah', 'time-machine', 'minecraft', 'future-architects', 'cyber-city'];
 const QUICK_CLASS_COURSE_CATALOG = {
   webcode: { id: 'webcode', label: 'WebCode Lab', startUrl: 'webcode.html' },
+  'html-studio': { id: 'html-studio', label: 'HTML סטודיו', startUrl: 'html-studio-lesson-1.html' },
   'python-turtle': { id: 'python-turtle', label: 'פייתון מצייר', startUrl: 'python-turtle.html?lesson=1' },
   'sensi-city': { id: 'sensi-city', label: 'סנסי בעיר החכמה', startUrl: 'sensi-city.html?lesson=1' },
-  sisi: { id: 'sisi', label: 'סדרת סיסי לכיתות ב׳', startUrl: 'sisi.html' },
+  sisi: { id: 'sisi', label: 'סדרת סיסי', startUrl: 'sisi.html' },
+  hanukkah: { id: 'hanukkah', label: 'סיסי ואור החנוכה', startUrl: 'hanukkah.html' },
+  'minecraft-hanukkah': { id: 'minecraft-hanukkah', label: 'מיינקראפט חנוכה — הרפתקת הבלוקים', startUrl: 'minecraft-hanukkah.html' },
+  'time-machine': { id: 'time-machine', label: 'סיסי ומכונת הזמן', startUrl: 'time-machine.html' },
   minecraft: { id: 'minecraft', label: 'מיינקראפט קידס: מתכנתים קסמים', startUrl: 'minecraft.html' },
   'future-architects': { id: 'future-architects', label: 'אדריכלי המחר', startUrl: 'future-architects.html' },
+  'cyber-city': { id: 'cyber-city', label: 'Cyber City Academy', startUrl: 'cyber-city-academy.html' },
 };
 
 function quickClassCourse(courseId) {
@@ -3400,7 +3546,7 @@ function webcodeTeacherEmailBody({ teacher, classes }) {
     `לומדה: ${item.course?.label || 'WebCode'}`,
     `קוד לתלמידים: ${item.classroom.join_code}`,
     `מסך מורה: ${item.teacherUrl}`,
-    `כניסת תלמידים: https://robotics15.hai.tech/webcode.html`,
+    `כניסת תלמידים: ${item.studentUrl || 'https://robotics15.hai.tech/webcode.html'}`,
   ].join('\n')).join('\n\n');
   return [
     `שלום ${teacher.name},`,
@@ -3413,11 +3559,21 @@ function webcodeTeacherEmailBody({ teacher, classes }) {
   ].join('\n');
 }
 
+function quickClassTeacherLinksEmailSubject(classes) {
+  const courseLabels = [...new Set((classes || [])
+    .map(item => cleanText(item?.course?.label, 80))
+    .filter(Boolean))];
+  if (courseLabels.length === 1) {
+    return `${classes.length === 1 ? 'קישורי כיתת' : 'קישורי כיתות'} ${courseLabels[0]}`;
+  }
+  return 'קישורי כיתות הלומדה';
+}
+
 async function deliverWebCodeTeacherLinksEmail(teacher, classes) {
   if (!teacher?.email || !classes?.length) return 'failed';
   return deliverClassroomCredentialEmail(
     teacher.email,
-    'קישורי כיתת WebCode',
+    quickClassTeacherLinksEmailSubject(classes),
     webcodeTeacherEmailBody({ teacher, classes })
   );
 }
@@ -4139,6 +4295,43 @@ function kugelLegacyMonitorStatus(serverName, timeoutMs = KUGEL_WORLD_STATE_TIME
   }, timeoutMs);
 }
 
+function kugelCachedMonitorStatus(serverName, timeoutMs = KUGEL_WORLD_STATE_TIMEOUT_MS) {
+  const server = cleanText(serverName, 120);
+  if (!server) {
+    const error = new Error('חסר שם שרת Minecraft Monitor.');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const now = Date.now();
+  const cached = kugelMonitorStatusCache.get(server);
+  if (cached && cached.expiresAt > now) return cached.promise;
+
+  const promise = kugelLegacyMonitorStatus(server, timeoutMs).catch((error) => {
+    const current = kugelMonitorStatusCache.get(server);
+    if (current?.promise === promise) kugelMonitorStatusCache.delete(server);
+    throw error;
+  });
+
+  kugelMonitorStatusCache.set(server, {
+    promise,
+    expiresAt: now + KUGEL_MONITOR_STATUS_CACHE_MS,
+  });
+
+  promise.finally(() => {
+    const delay = Math.max(50, KUGEL_MONITOR_STATUS_CACHE_MS + 50);
+    const timer = setTimeout(() => {
+      const current = kugelMonitorStatusCache.get(server);
+      if (current?.promise === promise && current.expiresAt <= Date.now()) {
+        kugelMonitorStatusCache.delete(server);
+      }
+    }, delay);
+    timer.unref?.();
+  });
+
+  return promise;
+}
+
 async function requestKugelClassStageReport(monitorServerName) {
   const server = cleanText(monitorServerName, 120);
   if (!server) return null;
@@ -4253,6 +4446,56 @@ async function kugelPublicGameEvents(monitorServerName, since = 0, timeoutMs = 7
   const rows = Array.isArray(data.events) ? data.events : [];
   return rows.filter(row => row && typeof row === 'object'
     && String(row.server_name || row.server || '') === server);
+}
+
+async function kugelPublicGameEventsByType(monitorServerName, since = 0, eventType = '', timeoutMs = 7000) {
+  const server = cleanText(monitorServerName, 120);
+  const type = cleanText(eventType, 80);
+  if (!server || !type || !kugelMinecraftConfigured()) return [];
+  const query = new URLSearchParams({
+    server,
+    since: String(Number(since || 0)),
+    limit: '1000',
+    type,
+  });
+  const data = await kugelMonitorRequest(`/api/game-events?${query.toString()}`, {
+    method: 'GET',
+    maxResponseBytes: 2 * 1024 * 1024,
+  }, timeoutMs);
+  const rows = Array.isArray(data.events) ? data.events : [];
+  return rows.filter(row => row && typeof row === 'object'
+    && String(row.server_name || row.server || '') === server
+    && String(row.event_type || '') === type);
+}
+
+function mergeKugelEventRows(...groups) {
+  const merged = new Map();
+  for (const group of groups) {
+    for (const row of group || []) {
+      if (!row || typeof row !== 'object') continue;
+      const key = row.id
+        ? `id:${row.id}`
+        : [
+          row.server_name || row.server || '',
+          row.event_type || '',
+          row.player_name || '',
+          row.game_timestamp || row.created_at || row.createdAt || '',
+        ].join('|');
+      if (!merged.has(key)) merged.set(key, row);
+    }
+  }
+  return [...merged.values()];
+}
+
+async function kugelSupplementalBuildReportEvents(session, timeoutMs = 7000) {
+  if (!session?.monitor_server_name) return [];
+  const types = ['stage_report', 'stage_photos', 'class_stage_report', 'chat'];
+  const settled = await Promise.allSettled(types.map(type => (
+    kugelPublicGameEventsByType(session.monitor_server_name, session.events_since, type, timeoutMs)
+  )));
+  return mergeKugelEventRows(...settled
+    .filter(result => result.status === 'fulfilled')
+    .map(result => result.value));
 }
 
 function kugelWorldModeFromName(worldName) {
@@ -5322,13 +5565,33 @@ function orderedKugelCode(source, patterns) {
   });
 }
 
+function kugelCommandBody(source, command) {
+  const text = String(source || '');
+  const escaped = String(command || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const javascript = text.match(new RegExp(`player\\.onChat\\s*\\(\\s*["']${escaped}["']\\s*,\\s*function\\s*\\([^)]*\\)\\s*\\{([\\s\\S]*?)\\n?\\s*\\}\\s*\\)`, 'i'));
+  if (javascript?.[1]) return javascript[1];
+  const pythonRegistration = text.match(new RegExp(`player\\.on_chat\\s*\\(\\s*["']${escaped}["']\\s*,\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\)`, 'i'));
+  if (pythonRegistration?.[1]) {
+    const handler = pythonRegistration[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pythonBody = text.match(new RegExp(`def\\s+${handler}\\s*\\([^)]*\\)\\s*:\\s*\\n((?:[ \\t]+[^\\n]*(?:\\n|$))+)`, 'i'));
+    if (pythonBody?.[1]) return pythonBody[1];
+  }
+  const xmlCommand = text.search(new RegExp(`<field[^>]*name=["']COMMAND["'][^>]*>\\s*${escaped}\\s*</field>`, 'i'));
+  return xmlCommand >= 0 ? text.slice(xmlCommand, xmlCommand + 5000) : '';
+}
+
 function kugelCodeFacts(source) {
   const text = String(source || '');
   const lower = text.toLowerCase();
   const has = patterns => includesAnyText(lower, patterns);
   const rx = patterns => regexAnyText(text, patterns);
   const chat = command => command
-    ? rx([new RegExp(`player\\.onChat\\s*\\(\\s*["']${command}["']`, 'i'), new RegExp(`\\b${command}\\b`, 'i')])
+    ? rx([
+      new RegExp(`player\\.onChat\\s*\\(\\s*["']${command}["']`, 'i'),
+      new RegExp(`player\\.on_chat\\s*\\(\\s*["']${command}["']`, 'i'),
+      new RegExp(`<field[^>]*name=["']COMMAND["'][^>]*>\\s*${command}\\s*</field>`, 'i'),
+      new RegExp(`on\\s+chat\\s+command\\s+["']?${command}\\b`, 'i'),
+    ])
     : rx([/player\.onChat\s*\(/i, /on\s+chat\s+command/i, /type="(?:minecraft_)?on_chat/i]);
   return {
     chat,
@@ -5361,6 +5624,7 @@ function kugelCodeFacts(source) {
     actionCount: countKugelCodeMatches(text, [/agent\.(move|turn|place|drop|setItem|teleportToPlayer|detect)\s*\(/gi]),
     twoSystems: countKugelCodeMatches(text, [/מערכת/gi, /automation/gi]) >= 2 || has(['מערכת 1', 'מערכת 2']),
     moveTurnMove: orderedKugelCode(text, [/agent\.move\s*\(/i, /agent\.turn\s*\(/i, /agent\.move\s*\(/i]),
+    commandBody: command => kugelCommandBody(text, command),
   };
 }
 
@@ -5374,6 +5638,8 @@ function bonusCodeCheck(label, ok, hint) {
 
 function kugelCodeLessonChecks(lessonId, source) {
   const f = kugelCodeFacts(source);
+  const packageBody = f.commandBody('package');
+  const packageFacts = kugelCodeFacts(packageBody);
   const baseChat = requiredCodeCheck('פקודת הפעלה בצ׳אט', f.chat(), 'כל שיעור צריך פקודת צ׳אט שמפעילה את הקוד בצורה ברורה.');
   const baseAgent = requiredCodeCheck('שימוש ב-Agent', f.agent, 'הקוד צריך להפעיל את ה-Agent או מערכת עירונית שמבוססת עליו.');
   const rubrics = {
@@ -5389,10 +5655,11 @@ function kugelCodeLessonChecks(lessonId, source) {
       requiredCodeCheck('סדר פעולה: תנועה, פנייה, תנועה', f.moveTurnMove || (f.moveCount >= 2 && f.turn), 'הקוד צריך לשמור על סדר מסלול עם פנייה.'),
     ],
     3: [
-      baseChat,
-      requiredCodeCheck('ה-Agent מגיע לתחנה', f.move, 'לפני מסירה צריך שה-Agent ינוע לנקודת יעד.'),
-      requiredCodeCheck('מסירה או סימון חבילה', f.place, 'נדרש agent.place / drop / setItem כדי שהקוד ישנה משהו בעולם.'),
-      requiredCodeCheck('הודעת הצלחה', f.say || f.deliverySay, 'כדאי שהקוד יודיע שהמשלוח הגיע.'),
+      requiredCodeCheck('פקודת deliver המקורית נשמרה', f.chat('deliver'), 'בשיעור 3 שומרים את פקודת deliver משיעור 2 כדי שהגרסה הקודמת תמשיך לעבוד.'),
+      requiredCodeCheck('פקודת package חדשה', f.chat('package'), 'משכפלים את deliver, משנים את שם העותק ל-package, ומוסיפים את פעולות החבילה רק לעותק.'),
+      requiredCodeCheck('תנועה בתוך package', packageFacts.move, 'בתוך package צריך להישאר מסלול התנועה אל התחנה.'),
+      requiredCodeCheck('מסירה בתוך package', packageFacts.place, 'בתוך package נדרש agent.place / drop / setItem כדי שהקוד ישנה משהו בעולם.'),
+      requiredCodeCheck('הודעת הצלחה בתוך package', packageFacts.say || packageFacts.deliverySay, 'בסוף package הקוד צריך להודיע שהמשלוח הגיע.'),
     ],
     4: [
       requiredCodeCheck('פקודת deliver מלאה', f.chat('deliver') || f.chat(), 'שיעור 4 מחבר את המסלול האישי לפקודה אחת.'),
@@ -5998,7 +6265,21 @@ async function kugelClassView(req, context, role, useEventCache = true, requeste
       });
     }
   }
-  const reportEvents = rawEvents.length ? rawEvents : closedReportEvents;
+  let supplementalReportEvents = [];
+  if (viewMode === 'build' && data.session?.monitor_server_name) {
+    try {
+      supplementalReportEvents = await kugelSupplementalBuildReportEvents(data.session, liveTimeoutMs);
+    } catch (error) {
+      console.error('kugel_supplemental_report_events_error', {
+        server: data.session.monitor_server_name,
+        message: error.message,
+      });
+    }
+  }
+  const reportEvents = mergeKugelEventRows(
+    rawEvents.length ? rawEvents : closedReportEvents,
+    supplementalReportEvents,
+  );
   const analysisEvents = rawEvents.filter(row => !isKugelIgnoredDisplayEvent(row) && !isKugelStageReportEvent(row));
   const events = mazeMode
     ? analysisEvents
@@ -6018,12 +6299,18 @@ async function kugelClassView(req, context, role, useEventCache = true, requeste
     || kugelLessonById(Number(data.session?.lesson_id || 0))
     || KUGEL_LESSON_ONE;
   const summariesWithReports = await Promise.all(data.students.map(async student => {
-    const rawSummary = summarizeKugelStudent(student, mazeMode ? data.runs.get(student.id) : null, data.session, events);
+    const run = data.runs.get(student.id);
+    const resetAtMs = run && Number(run.lesson_id) === Number(data.trackedLessonId)
+      ? Date.parse(run.reset_at || '')
+      : 0;
+    const studentEvents = resetAtMs > 0 ? events.filter(row => kugelEventTime(row) >= resetAtMs) : events;
+    const studentReportEvents = resetAtMs > 0 ? reportEvents.filter(row => kugelEventTime(row) >= resetAtMs) : reportEvents;
+    const rawSummary = summarizeKugelStudent(student, mazeMode ? run : null, data.session, studentEvents);
     const assignment = getKugelMinecraftKey(data.assignments, rawSummary.minecraftPlayerName || student.minecraft_player_name)
-      || findKugelLatestCompoundEventAssignment(events, data.session, student);
-    const stageReport = latestKugelStageReport(reportEvents, student);
-    const stagePhotos = latestKugelStagePhotos(reportEvents, student);
-    const chatCodeLink = latestKugelChatCodeLink(reportEvents, student);
+      || findKugelLatestCompoundEventAssignment(studentEvents, data.session, student);
+    const stageReport = latestKugelStageReport(studentReportEvents, student);
+    const stagePhotos = latestKugelStagePhotos(studentReportEvents, student);
+    const chatCodeLink = latestKugelChatCodeLink(studentReportEvents, student);
     return {
       ...applyKugelAssignmentConnection(rawSummary, assignment),
       compoundId: assignment?.compound_id || null,
@@ -7132,9 +7419,38 @@ async function handleClassroomApi(req, res) {
         id: student.classroom_id,
         name: student.classroom_name,
         courses: withSummerDb(db => classroomCourses(db, student.classroom_id)),
+        webcodeMaxLesson: withSummerDb(db => db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(student.classroom_id, 'webcode')?.max_lesson || 30),
+        sensiCityMaxLesson: withSummerDb(db => db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(student.classroom_id, 'sensi-city')?.max_lesson || 15),
       },
     }));
     return send(res, 200, JSON.stringify({ ok: true, role: 'guest', subscriptionGateEnabled: subscriptionGateEnabledForRequest(req) }));
+  }
+
+  if (req.method === 'GET' && action === 'state-script') {
+    const courseId = cleanText(url.searchParams.get('courseId'), 80);
+    const student = getClassroomStudentFromRequest(req);
+    let progress = [];
+    if (student && courseId && CLASSROOM_COURSES.has(courseId)) {
+      progress = withSummerDb(db => {
+        if (!classroomHasCourse(db, student.classroom_id, courseId)) return [];
+        return db.prepare(`
+          SELECT * FROM classroom_progress
+          WHERE student_id = ? AND course_id = ? AND activity_id LIKE 'state:%'
+          ORDER BY updated_at DESC
+          LIMIT 250
+        `).all(student.id, courseId).map(classroomProgressPublic);
+      });
+    }
+    const serialized = JSON.stringify(progress)
+      .replace(/</g, '\\u003c')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029');
+    return send(
+      res,
+      200,
+      `window.__HAI_CLASSROOM_STATE=${serialized};`,
+      'application/javascript; charset=utf-8',
+    );
   }
 
   if (req.method === 'GET' && action === 'admin-me') {
@@ -7203,6 +7519,12 @@ async function handleClassroomApi(req, res) {
           createdAt: classroom.created_at,
           kugelServer: kugelClassServerStatus(db, classroom),
           lessonAccess: courses.includes(KUGEL_COURSE_ID) ? buildCraftomLessonAccess(db, classroom.id) : null,
+          webcodeMaxLesson: courses.includes('webcode')
+            ? (db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(classroom.id, 'webcode')?.max_lesson || 30)
+            : null,
+          sensiCityMaxLesson: courses.includes('sensi-city')
+            ? (db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(classroom.id, 'sensi-city')?.max_lesson || 15)
+            : null,
           students: db.prepare(`
             SELECT id, name, minecraft_player_name, created_at FROM classroom_students
             WHERE classroom_id = ? AND archived_at IS NULL AND disabled_at IS NULL ORDER BY created_at
@@ -7211,6 +7533,10 @@ async function handleClassroomApi(req, res) {
             name: student.name,
             minecraftPlayerName: student.minecraft_player_name || '',
             createdAt: student.created_at,
+            marker: (() => {
+              const profile = db.prepare('SELECT marker_color, marker_shape FROM webcode_quick_student_profiles WHERE student_id = ?').get(student.id);
+              return profile ? webcodeMarkerPublic(profile) : null;
+            })(),
             progress: db.prepare('SELECT * FROM classroom_progress WHERE student_id = ? ORDER BY updated_at DESC')
               .all(student.id).map(classroomProgressPublic),
             minecraftIdentity: classroomStudentMinecraftIdentity(db, student.id),
@@ -7243,6 +7569,35 @@ async function handleClassroomApi(req, res) {
     if (result.forbidden) return send(res, 403, JSON.stringify({ error: 'אקדמיית ה-Agent אינה פתוחה לכיתה הזו.' }));
     const dashboard = await addKugelConnectionStatusToDashboard(result.dashboard, result.classroom);
     return send(res, 200, JSON.stringify({ ok: true, dashboard }));
+  }
+
+  if (req.method === 'GET' && action === 'classes' && segments[3] && segments[4] === 'live-progress' && segments.length === 5) {
+    const courseId = String(url.searchParams.get('course') || '').trim();
+    const result = withSummerDb(db => db.transaction(() => {
+      const teacher = requireCurrentClassroomTeacher(db, req);
+      if (!teacher) return { denied: true };
+      const classroom = db.prepare('SELECT id FROM classrooms WHERE id = ? AND teacher_id = ?').get(segments[3], teacher.id);
+      if (!classroom) return { notFound: true };
+      if (!courseId || !teacherHasCourse(db, teacher.id, courseId) || !classroomHasCourse(db, classroom.id, courseId)) {
+        return { forbidden: true };
+      }
+      const students = db.prepare(`
+        SELECT id, name FROM classroom_students
+        WHERE classroom_id = ? AND archived_at IS NULL AND disabled_at IS NULL ORDER BY created_at
+      `).all(classroom.id).map(student => ({
+        id: student.id,
+        name: student.name,
+        progress: db.prepare(`
+          SELECT * FROM classroom_progress
+          WHERE student_id = ? AND course_id = ? ORDER BY updated_at DESC
+        `).all(student.id, courseId).map(classroomProgressPublic),
+      }));
+      return { students };
+    }).immediate());
+    if (result.denied) return send(res, 401, JSON.stringify({ error: 'נדרשת כניסת מורה.' }));
+    if (result.notFound) return send(res, 404, JSON.stringify({ error: 'הכיתה לא נמצאה.' }));
+    if (result.forbidden) return send(res, 403, JSON.stringify({ error: 'הלומדה אינה פתוחה לכיתה הזו.' }));
+    return send(res, 200, JSON.stringify({ ok: true, students: result.students }));
   }
 
   if (req.method === 'GET' && action === 'classes' && segments[3] && segments[4] === 'students' && segments[5] === 'archived' && segments.length === 6) {
@@ -7427,8 +7782,7 @@ async function handleClassroomApi(req, res) {
       if (context.unsupported) return send(res, 409, JSON.stringify({ error: 'לכיתה הזאת לא מוגדר שרת Minecraft קבוע להפעלה מהממשק.' }));
       try {
         if (command === 'status') {
-          const status = await kugelLegacyMonitorMutation(context.monitor.monitorServerName,
-            '/api/internal/craftom-school/server/status', {}, KUGEL_WORLD_STATE_TIMEOUT_MS);
+          const status = await kugelCachedMonitorStatus(context.monitor.monitorServerName, KUGEL_WORLD_STATE_TIMEOUT_MS);
           return send(res, 200, JSON.stringify({
             ok: true,
             monitor: publicKugelMonitorStatus(status),
@@ -8204,6 +8558,11 @@ async function handleClassroomApi(req, res) {
           return { forbidden: true };
         }
         const numericLessonId = Number(lessonId);
+        if (['webcode', 'sensi-city'].includes(courseId) && Number.isInteger(numericLessonId)) {
+          const defaultMaxLesson = courseId === 'sensi-city' ? 15 : 30;
+          const maxLesson = db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(student.classroom_id, courseId)?.max_lesson || defaultMaxLesson;
+          if (numericLessonId > maxLesson) return { lessonLocked: true };
+        }
         if (courseId === KUGEL_COURSE_ID
           && Number.isInteger(numericLessonId)
           && numericLessonId > 0
@@ -8245,7 +8604,7 @@ async function handleClassroomApi(req, res) {
       const classCode = cleanAccessCode(body.classCode);
       const personalCode = cleanAccessCode(body.personalCode);
       const sourceLimitKey = classroomSourceKey(req, 'student-login');
-      const identityLimitKey = classroomIdentityKey('student-login', classCode);
+      const identityLimitKey = classroomIdentityKey('student-login', `${classCode}:${personalCode}`);
       if (consumeClassroomLoginAttempts([sourceLimitKey, identityLimitKey])) {
         return send(res, 429, JSON.stringify({ error: 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.' }));
       }
@@ -8290,6 +8649,65 @@ async function handleClassroomApi(req, res) {
       }), 'application/json; charset=utf-8', {
         'Set-Cookie': classroomSessionCookie(result.token),
       });
+    }
+
+    if (action === 'classes' && segments[3] && ['webcode-max-lesson', 'sensi-city-max-lesson'].includes(segments[4]) && segments.length === 5) {
+      const courseId = segments[4] === 'sensi-city-max-lesson' ? 'sensi-city' : 'webcode';
+      const lessonCount = courseId === 'sensi-city' ? 15 : 30;
+      const maxLesson = Number(body.maxLesson);
+      const result = withSummerDb(db => db.transaction(() => {
+        const teacher = requireCurrentClassroomTeacher(db, req);
+        if (!teacher) return { denied: true };
+        if (!Number.isInteger(maxLesson) || maxLesson < 1 || maxLesson > lessonCount) return { invalid: true };
+        const classroom = db.prepare('SELECT id FROM classrooms WHERE id = ? AND teacher_id = ?').get(segments[3], teacher.id);
+        if (!classroom || !classroomHasCourse(db, classroom.id, courseId)) return { notFound: true };
+        const now = new Date().toISOString();
+        db.prepare(`INSERT INTO classroom_course_lesson_limits
+          (classroom_id, course_id, max_lesson, updated_by_teacher_id, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?)
+          ON CONFLICT(classroom_id, course_id) DO UPDATE SET max_lesson=excluded.max_lesson,
+            updated_by_teacher_id=excluded.updated_by_teacher_id, updated_at=excluded.updated_at`)
+          .run(classroom.id, courseId, maxLesson, teacher.id, now, now);
+        recordClassroomManagementAudit(db, 'teacher', teacher.id, `${courseId}.max_lesson`, 'classroom', classroom.id, 'success');
+        return { maxLesson };
+      }).immediate());
+      if (result.denied) return send(res, 401, JSON.stringify({ error: 'נדרשת כניסת מורה.' }));
+      if (result.invalid) return send(res, 400, JSON.stringify({ error: `יש לבחור שיעור בין 1 ל־${lessonCount}.` }));
+      if (result.notFound) return send(res, 404, JSON.stringify({ error: 'הכיתה או הלומדה לא נמצאו.' }));
+      return send(res, 200, JSON.stringify({ ok: true, maxLesson: result.maxLesson }));
+    }
+
+    if (action === 'classes' && segments[3] && segments[4] === 'name' && segments.length === 5) {
+      const name = cleanText(body.name, 80);
+      const result = withSummerDb(db => db.transaction(() => {
+        const teacher = requireCurrentClassroomTeacher(db, req);
+        if (!teacher) return { denied: true };
+        if (name.length < 2) {
+          recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.name', 'classroom', segments[3], 'invalid');
+          return { invalid: true };
+        }
+        const classroom = db.prepare('SELECT * FROM classrooms WHERE id = ? AND teacher_id = ?').get(segments[3], teacher.id);
+        if (!classroom) {
+          recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.name', 'classroom', segments[3], 'not_found');
+          return { notFound: true };
+        }
+        const updatedAt = new Date().toISOString();
+        db.prepare('UPDATE classrooms SET name = ?, updated_at = ? WHERE id = ?').run(name, updatedAt, classroom.id);
+        recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.name', 'classroom', classroom.id, 'success');
+        return { classroom: { ...classroom, name, updated_at: updatedAt } };
+      }).immediate());
+      if (result.denied) return send(res, 401, JSON.stringify({ error: 'נדרשת כניסת מורה.' }));
+      if (result.invalid) return send(res, 400, JSON.stringify({ error: 'נא למלא שם כיתה באורך שני תווים לפחות.' }));
+      if (result.notFound) return send(res, 404, JSON.stringify({ error: 'הכיתה לא נמצאה.' }));
+      return send(res, 200, JSON.stringify({
+        ok: true,
+        classroom: {
+          id: result.classroom.id,
+          name: result.classroom.name,
+          joinCode: result.classroom.join_code,
+          updatedAt: result.classroom.updated_at,
+        },
+      }));
     }
 
     if (action === 'classes' && segments[3] && segments[4] === 'courses' && segments.length === 5) {
@@ -8796,7 +9214,7 @@ async function handleClassroomApi(req, res) {
         const now = new Date().toISOString();
         const row = {
           id: crypto.randomUUID(), teacher_id: teacher.id, name,
-          join_code: generateClassJoinCode(db), created_at: now, updated_at: now,
+          join_code: generateNumericClassJoinCode(db), created_at: now, updated_at: now,
         };
         db.prepare(`INSERT INTO classrooms (id, teacher_id, name, join_code, created_at, updated_at)
           VALUES (?, ?, ?, ?, ?, ?)`)
@@ -9462,6 +9880,9 @@ const PUBLIC_HTML_PATHS = new Set([
   '/thankyou.html',
   '/about.html',
   '/craftom-school/docs/craftom-submissions-summary-2026-09-10.html',
+  '/craftom-agent-lesson1-slides.html',
+  '/craftom-agent-lesson4-slides.html',
+  '/sisi-space-lesson1-teacher-slides.html',
   '/sisi.html',
   '/lumi.html',
   '/lumi-play.html',
@@ -9502,7 +9923,7 @@ function courseForPaidPath(pathname) {
   if (pathname === '/sensi-classic.html' || pathname === '/sensi-classic-about.html' || pathname === '/sensi-classic-teachers.html' || pathname.startsWith('/sensi-classic-slides/')) return 'sensi-classic';
   if (pathname === '/python-turtle.html' || pathname === '/python-turtle-play.html' || pathname.startsWith('/python-turtle-slides/')) return 'python-turtle';
   if (pathname === '/webmakers.html' || pathname === '/webmakers-play.html') return 'webmakers';
-  if (pathname === '/webcode.html' || pathname === '/webcode-play.html') return 'webcode';
+  if (pathname === '/webcode.html' || pathname === '/webcode-play.html' || pathname === '/webcode-teacher-slides.html' || pathname === '/webcode-slides.html') return 'webcode';
   if (pathname === '/pygame.html' || pathname === '/pygame-play.html') return 'pygame';
   if (pathname === '/roblox.html' || pathname === '/roblox-play.html') return 'roblox';
   if (pathname === '/minecraft.html' || pathname === '/minecraft-play.html') return 'minecraft';
@@ -9535,16 +9956,21 @@ function serveSensiGuideVideo(req, res, lessonId) {
     return send(res, 405, 'Method not allowed', 'text/plain; charset=utf-8');
   }
   const classroomStudent = getClassroomStudentFromRequest(req);
-  if (classroomStudent) return send(res, 403, 'Forbidden', 'text/plain; charset=utf-8');
-  const classroomTeacher = getClassroomTeacherFromRequest(req);
-  if (classroomTeacher) {
-    if (!withSummerDb(db => teacherHasCourse(db, classroomTeacher.id, 'sensi-city'))) {
+  if (classroomStudent) {
+    if (!withSummerDb(db => classroomHasCourse(db, classroomStudent.classroom_id, 'sensi-city'))) {
       return send(res, 403, 'Forbidden', 'text/plain; charset=utf-8');
     }
   } else {
-    const profile = getSummerProfileFromRequest(req);
-    if (!profile) return send(res, 401, 'Unauthorized', 'text/plain; charset=utf-8');
-    if (!isPaidProfile(profile, '/sensi-city.html')) return send(res, 403, 'Forbidden', 'text/plain; charset=utf-8');
+    const classroomTeacher = getClassroomTeacherFromRequest(req);
+    if (classroomTeacher) {
+    if (!withSummerDb(db => teacherHasCourse(db, classroomTeacher.id, 'sensi-city'))) {
+      return send(res, 403, 'Forbidden', 'text/plain; charset=utf-8');
+    }
+    } else {
+      const profile = getSummerProfileFromRequest(req);
+      if (!profile) return send(res, 401, 'Unauthorized', 'text/plain; charset=utf-8');
+      if (!isPaidProfile(profile, '/sensi-city.html')) return send(res, 403, 'Forbidden', 'text/plain; charset=utf-8');
+    }
   }
 
   const videoFiles = {
@@ -9676,9 +10102,14 @@ function classroomCourseForPath(pathname) {
   if (basename === 'kugel-student') return 'craftom-agent';
   if (basename === 'python-turtle' || basename === 'python-turtle-course' || basename.startsWith('python-turtle-play')) return 'python-turtle';
   if (basename === 'webcode' || basename === 'webcode-share' || basename.startsWith('webcode-play')) return 'webcode';
+  if (basename === 'html-studio-lesson-1') return 'html-studio';
   if (basename === 'minecraft' || basename.startsWith('minecraft-play')) return 'minecraft';
   if (basename === 'sensi-city' || basename === 'smart-city') return 'sensi-city';
   if (basename === 'future-architects' || /^future-architects-lesson(?:-\d+)?$/.test(basename)) return 'future-architects';
+  if (basename === 'cyber-city-course' || basename === 'cyber-city-academy' || /^cyber-city-lesson-(?:[2-9])$/.test(basename)) return 'cyber-city';
+  if (basename === 'time-machine' || basename === 'time-machine-play') return 'time-machine';
+  if (basename === 'hanukkah' || basename === 'hanukkah-play') return 'hanukkah';
+  if (basename === 'minecraft-hanukkah' || basename === 'minecraft-hanukkah-play') return 'minecraft-hanukkah';
   const sisiLessons = ['sisi', 'space', 'music', 'ocean', 'detective', 'kitchen', 'dino', 'art', 'weather', 'factory', 'garden', 'park', 'mail', 'cinema', 'escape', 'finale'];
   if (sisiLessons.some(name => basename === name || basename === `${name}-play` || basename === `${name}-lab`)) return 'sisi';
   return null;
@@ -9691,7 +10122,7 @@ function classroomTeacherCourseForPath(pathname) {
   const basename = path.basename(normalized, path.extname(normalized));
   if (normalized === '/teachers.html' || /^\/slides\/(?:index|lesson(?:[1-9]|1[0-5])?)\.html$/.test(normalized)) return 'sensi-city';
   if (basename === 'python-turtle-slides' || /^python-turtle-lesson-(?:[1-9]|[12][0-9]|30)-slides$/.test(basename)) return 'python-turtle';
-  if (basename === 'webcode-slides') return 'webcode';
+  if (basename === 'webcode-slides' || basename === 'webcode-teacher-slides') return 'webcode';
   if (basename === 'minecraft-teachers' || basename === 'minecraft-slides') return 'minecraft';
   if (/^future-architects-slides(?:-\d+)?$/.test(basename)) return 'future-architects';
   if (basename === 'craftom-minecraft-slides') return 'craftom-agent';
@@ -9795,38 +10226,45 @@ function injectHeadAssets(html) {
 
 function injectUserBadge(html) {
   if (!html.includes('</body>') || html.includes('js/user-badge.js')) return injectHeadAssets(html);
-  return replaceLastHtmlTag(injectHeadAssets(html), '</body>', '  <script src="/js/user-badge.js?v=20261010-teacher-refresh-1"></script>\n</body>');
+  return replaceLastHtmlTag(injectHeadAssets(html), '</body>', '  <script src="/js/user-badge.js?v=20261112-closed-user-menu-2"></script>\n</body>');
 }
 
 function classroomSessionBootstrap(req, pathname) {
+  const teacher = getClassroomTeacherFromRequest(req);
+  if (teacher) {
+    const courseId = classroomTeacherCourseForPath(pathname);
+    return {
+      role: 'teacher',
+      courseId: courseId && CLASSROOM_COURSES.has(courseId) ? courseId : '',
+      teacher: { id: teacher.id, name: teacher.name },
+    };
+  }
   const student = getClassroomStudentFromRequest(req);
   if (!student) return { role: 'guest' };
   const courseId = classroomCourseForPath(pathname);
   if (!courseId || !CLASSROOM_COURSES.has(courseId)) {
     return { role: 'student', student: { id: student.id, name: student.name }, courseId: '' };
   }
-  const progress = withSummerDb(db => {
-    if (!classroomHasCourse(db, student.classroom_id, courseId)) return [];
-    return db.prepare(`
-      SELECT * FROM classroom_progress
-      WHERE student_id = ? AND course_id = ? AND activity_id LIKE 'state:%'
-      ORDER BY updated_at DESC
-      LIMIT 250
-    `).all(student.id, courseId).map(classroomProgressPublic);
-  });
+  const maxLesson = ['webcode', 'sensi-city'].includes(courseId)
+    ? withSummerDb(db => db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(student.classroom_id, courseId)?.max_lesson || (courseId === 'sensi-city' ? 15 : 30))
+    : null;
   return {
     role: 'student',
     courseId,
     student: { id: student.id, name: student.name },
     classroom: { id: student.classroom_id, name: student.classroom_name },
-    progress,
+    maxLesson,
   };
 }
 
 function injectClassroomSession(html, req, pathname) {
   if (!html.includes('</body>') || html.includes('js/classroom-platform.js')) return html;
   const bootstrap = JSON.stringify(classroomSessionBootstrap(req, pathname)).replace(/</g, '\\u003c');
-  const snippet = `  <script>window.__HAI_CLASSROOM_BOOTSTRAP=${bootstrap};</script>\n  <script src="/js/classroom-session.js?v=20261010-logout-entry-1"></script>\n`;
+  const courseId = classroomCourseForPath(pathname);
+  const stateScript = courseId && CLASSROOM_COURSES.has(courseId)
+    ? `  <script src="/api/classroom/state-script?courseId=${encodeURIComponent(courseId)}"></script>\n`
+    : '';
+  const snippet = `  <script>window.__HAI_CLASSROOM_BOOTSTRAP=${bootstrap};</script>\n${stateScript}  <script src="/js/classroom-session.js?v=20261102-progress-merge-1"></script>\n`;
   const withoutExistingSession = html.replace(/\s*<script\s+src=["'][^"']*js\/classroom-session\.js[^"']*["']\s*><\/script>\s*/g, '\n');
   if (withoutExistingSession.includes('</head>')) return withoutExistingSession.replace('</head>', `${snippet}</head>`);
   return replaceLastHtmlTag(withoutExistingSession, '</body>', `${snippet}</body>`);
@@ -9850,6 +10288,13 @@ async function handleWebCodeApi(req, res) {
         LEFT JOIN webcode_quick_student_profiles p ON p.student_id = s.id
         WHERE s.classroom_id = ? AND s.archived_at IS NULL AND s.disabled_at IS NULL
         ORDER BY s.created_at ASC
+      `).all(classroom.id);
+      const archivedStudents = db.prepare(`
+        SELECT s.id, s.name, s.created_at, s.updated_at, s.archived_at, p.marker_color, p.marker_shape
+        FROM classroom_students s
+        LEFT JOIN webcode_quick_student_profiles p ON p.student_id = s.id
+        WHERE s.classroom_id = ? AND s.archived_at IS NOT NULL
+        ORDER BY s.archived_at DESC
       `).all(classroom.id);
       const progressRows = db.prepare(`
         SELECT cp.student_id, cp.course_id, cp.lesson_id, cp.activity_id, cp.status, cp.score, cp.attempts,
@@ -9890,6 +10335,10 @@ async function handleWebCodeApi(req, res) {
           ...webcodeQuickStudentPublic(student),
           progress: byStudent.get(student.id) || [],
           portfolio: portfolioByStudent.get(student.id) || [],
+        })),
+        archivedStudents: archivedStudents.map(student => ({
+          ...webcodeQuickStudentPublic(student),
+          archivedAt: student.archived_at,
         })),
       };
     }).immediate());
@@ -9938,10 +10387,126 @@ async function handleWebCodeApi(req, res) {
     }));
   }
 
+  if (req.method === 'DELETE' && action === 'teacher-class' && segments[3] && segments.length === 4) {
+    const classroomId = segments[3];
+    const result = withSummerDb(db => db.transaction(() => {
+      const teacher = requireCurrentClassroomTeacher(db, req);
+      if (!teacher) return { denied: true };
+      const classroom = db.prepare('SELECT id, name FROM classrooms WHERE id = ? AND teacher_id = ?')
+        .get(classroomId, teacher.id);
+      if (!classroom) {
+        recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.delete', 'classroom', classroomId, 'not_found');
+        return { notFound: true };
+      }
+      const activeKugelServer = db.prepare('SELECT 1 FROM kugel_class_sessions WHERE classroom_id = ? AND active = 1')
+        .get(classroomId);
+      if (activeKugelServer) {
+        recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.delete', 'classroom', classroomId, 'blocked');
+        return { activeKugelServer: true };
+      }
+      const studentCount = db.prepare('SELECT COUNT(*) AS count FROM classroom_students WHERE classroom_id = ?')
+        .get(classroomId).count;
+      recordClassroomManagementAudit(db, 'teacher', teacher.id, 'classroom.delete', 'classroom', classroomId, 'success');
+      db.prepare('DELETE FROM classrooms WHERE id = ? AND teacher_id = ?').run(classroomId, teacher.id);
+      return { classroom, studentCount };
+    }).immediate());
+    if (result.denied) return send(res, 401, JSON.stringify({ error: 'נדרשת כניסת מורה.' }));
+    if (result.notFound) return send(res, 404, JSON.stringify({ error: 'הכיתה לא נמצאה בחשבון שלך.' }));
+    if (result.activeKugelServer) return send(res, 409, JSON.stringify({ error: 'יש לכבות תחילה את שרת Minecraft של הכיתה.' }));
+    return send(res, 200, JSON.stringify({
+      ok: true,
+      deletedClassroom: { id: result.classroom.id, name: result.classroom.name },
+      deletedStudentCount: result.studentCount,
+    }));
+  }
+
   if (req.method !== 'POST') return send(res, 405, JSON.stringify({ error: 'Method not allowed' }));
 
   try {
     const body = JSON.parse(await readBody(req, 64 * 1024) || '{}');
+
+    if (action === 'quick-class' && segments[3] && segments[4] === 'students' && segments[5] && segments[6] && segments.length === 7) {
+      const classroomId = segments[3];
+      const studentId = segments[5];
+      const operation = segments[6];
+      const token = String(url.searchParams.get('token') || body.token || '');
+      if (!['archive', 'restore', 'merge'].includes(operation)) {
+        return send(res, 404, JSON.stringify({ error: 'פעולת ניהול תלמיד אינה קיימת.' }));
+      }
+      const result = withSummerDb(db => db.transaction(() => {
+        const classroom = requireWebCodeQuickClass(db, req, classroomId, token);
+        if (!classroom) return { denied: true };
+        const student = db.prepare('SELECT * FROM classroom_students WHERE id = ? AND classroom_id = ?').get(studentId, classroom.id);
+        if (!student) return { notFound: true };
+        const now = new Date().toISOString();
+        if (operation === 'archive') {
+          db.prepare('UPDATE classroom_students SET archived_at = ?, updated_at = ? WHERE id = ?').run(now, now, student.id);
+          db.prepare('UPDATE classroom_student_sessions SET revoked_at = ? WHERE student_id = ? AND revoked_at IS NULL').run(now, student.id);
+          return { operation, student };
+        }
+        if (operation === 'restore') {
+          db.prepare('UPDATE classroom_students SET archived_at = NULL, updated_at = ? WHERE id = ?').run(now, student.id);
+          return { operation, student };
+        }
+
+        const targetId = cleanText(body.targetStudentId, 80);
+        if (!targetId || targetId === student.id) return { invalidTarget: true };
+        const target = db.prepare('SELECT * FROM classroom_students WHERE id = ? AND classroom_id = ? AND archived_at IS NULL AND disabled_at IS NULL')
+          .get(targetId, classroom.id);
+        if (!target) return { invalidTarget: true };
+
+        const sourceProgress = db.prepare('SELECT * FROM classroom_progress WHERE student_id = ?').all(student.id);
+        for (const row of sourceProgress) {
+          const existing = db.prepare(`SELECT * FROM classroom_progress
+            WHERE student_id = ? AND course_id = ? AND lesson_id = ? AND activity_id = ?`)
+            .get(target.id, row.course_id, row.lesson_id, row.activity_id);
+          if (!existing) {
+            db.prepare('UPDATE classroom_progress SET student_id = ? WHERE id = ?').run(target.id, row.id);
+            continue;
+          }
+          const sourceIsNewer = String(row.updated_at || '') > String(existing.updated_at || '');
+          db.prepare(`UPDATE classroom_progress SET
+            status = ?, score = ?, attempts = ?, metadata_json = ?,
+            started_at = ?, completed_at = ?, updated_at = ? WHERE id = ?`).run(
+            existing.status === 'completed' || row.status === 'completed' ? 'completed' : 'started',
+            Math.max(Number(existing.score || 0), Number(row.score || 0)),
+            Number(existing.attempts || 0) + Number(row.attempts || 0),
+            sourceIsNewer ? row.metadata_json : existing.metadata_json,
+            String(existing.started_at || '') < String(row.started_at || '') ? existing.started_at : row.started_at,
+            existing.completed_at || row.completed_at || null,
+            sourceIsNewer ? row.updated_at : existing.updated_at,
+            existing.id,
+          );
+          db.prepare('DELETE FROM classroom_progress WHERE id = ?').run(row.id);
+        }
+
+        const sourcePortfolio = db.prepare('SELECT * FROM classroom_portfolio_entries WHERE student_id = ?').all(student.id);
+        for (const row of sourcePortfolio) {
+          const existing = db.prepare(`SELECT * FROM classroom_portfolio_entries
+            WHERE student_id = ? AND course_id = ? AND lesson_id = ? AND artifact_id = ?`)
+            .get(target.id, row.course_id, row.lesson_id, row.artifact_id);
+          if (!existing) db.prepare('UPDATE classroom_portfolio_entries SET student_id = ? WHERE id = ?').run(target.id, row.id);
+          else if (String(row.updated_at || '') > String(existing.updated_at || '')) {
+            db.prepare('UPDATE classroom_portfolio_entries SET title = ?, data_json = ?, updated_at = ? WHERE id = ?')
+              .run(row.title, row.data_json, row.updated_at, existing.id);
+            db.prepare('DELETE FROM classroom_portfolio_entries WHERE id = ?').run(row.id);
+          } else db.prepare('DELETE FROM classroom_portfolio_entries WHERE id = ?').run(row.id);
+        }
+
+        db.prepare('UPDATE classroom_student_sessions SET revoked_at = ? WHERE student_id = ? AND revoked_at IS NULL').run(now, student.id);
+        db.prepare('UPDATE classroom_students SET archived_at = ?, updated_at = ? WHERE id = ?').run(now, now, student.id);
+        return { operation, student, target };
+      }).immediate());
+      if (result.denied) return send(res, 401, JSON.stringify({ error: 'נדרשת הרשאת מורה לכיתה.' }));
+      if (result.notFound) return send(res, 404, JSON.stringify({ error: 'התלמיד לא נמצא בכיתה.' }));
+      if (result.invalidTarget) return send(res, 400, JSON.stringify({ error: 'יש לבחור תלמיד יעד פעיל אחר באותה כיתה.' }));
+      return send(res, 200, JSON.stringify({
+        ok: true,
+        operation: result.operation,
+        student: { id: result.student.id, name: result.student.name },
+        target: result.target ? { id: result.target.id, name: result.target.name } : null,
+      }));
+    }
 
     if (action === 'quick-class' && segments.length === 3) {
       const result = withSummerDb(db => db.transaction(() => createWebCodeQuickClass(db, {
@@ -9959,6 +10524,7 @@ async function handleWebCodeApi(req, res) {
           classroom: result.classroom,
           course: result.course,
           teacherUrl: absolutePublicUrl(req, teacherUrl),
+          studentUrl: absolutePublicUrl(req, result.course.startUrl),
         }]);
       }
       return send(res, 200, JSON.stringify({
@@ -10043,6 +10609,7 @@ async function handleWebCodeApi(req, res) {
         classroom: result.classroom,
         course: result.course,
         teacherUrl: absolutePublicUrl(req, emailTeacherUrl),
+        studentUrl: absolutePublicUrl(req, result.course.startUrl),
       }]);
       return send(res, 201, JSON.stringify({
         ok: true,
@@ -10076,10 +10643,12 @@ async function handleWebCodeApi(req, res) {
         `).all(teacher.id).filter(classroom => quickClassCourse(classroom.course_id));
         const classes = rows.map(classroom => {
           const token = upsertWebCodeQuickClassToken(db, classroom.id);
+          const course = quickClassCoursePublic(classroom.course_id);
           return {
             classroom,
-            course: quickClassCoursePublic(classroom.course_id),
+            course,
             teacherUrl: absolutePublicUrl(req, webcodeTeacherUrl(classroom.id, token)),
+            studentUrl: absolutePublicUrl(req, course.startUrl),
           };
         });
         return { teacher, classes };
@@ -10106,19 +10675,33 @@ async function handleWebCodeApi(req, res) {
           SELECT c.*, cc.course_id FROM classrooms c
           JOIN classroom_teachers t ON t.id = c.teacher_id
           JOIN classroom_courses cc ON cc.classroom_id = c.id
-          JOIN webcode_quick_class_tokens q ON q.classroom_id = c.id
           WHERE c.join_code = ?
             AND t.archived_at IS NULL AND t.disabled_at IS NULL
         `).all(classCode).find(row => quickClassCourse(row.course_id));
         if (!classroom) return { notFound: true };
         const course = quickClassCoursePublic(classroom.course_id);
         const now = new Date().toISOString();
-        let student = db.prepare(`
-          SELECT s.* FROM classroom_students s
+        const sameNameStudents = db.prepare(`
+          SELECT s.*, p.marker_color, p.marker_shape,
+            (SELECT COUNT(*) FROM classroom_progress cp WHERE cp.student_id = s.id AND cp.course_id = ?) AS progress_count
+          FROM classroom_students s
           JOIN webcode_quick_student_profiles p ON p.student_id = s.id
-          WHERE s.classroom_id = ? AND s.name = ? AND p.marker_color = ? AND p.marker_shape = ?
+          WHERE s.classroom_id = ? AND lower(s.name) = lower(?)
             AND s.archived_at IS NULL AND s.disabled_at IS NULL
-        `).get(classroom.id, name, markerColor, markerShape);
+          ORDER BY progress_count DESC, s.created_at ASC
+        `).all(course.id, classroom.id, name);
+        let student = sameNameStudents.find(row => row.marker_color === markerColor && row.marker_shape === markerShape) || null;
+        let recoveredMarker = false;
+        if (!student && sameNameStudents.length === 1) {
+          student = sameNameStudents[0];
+          recoveredMarker = true;
+        }
+        if (!student && sameNameStudents.length > 1) {
+          return {
+            ambiguous: true,
+            markers: sameNameStudents.map(row => webcodeMarkerPublic(row)),
+          };
+        }
         let created = false;
         if (!student) {
           const salt = crypto.randomBytes(16).toString('hex');
@@ -10139,15 +10722,23 @@ async function handleWebCodeApi(req, res) {
           course,
           student,
           created,
-          marker: { marker_color: markerColor, marker_shape: markerShape },
+          recoveredMarker,
+          marker: student.marker_color
+            ? { marker_color: student.marker_color, marker_shape: student.marker_shape }
+            : { marker_color: markerColor, marker_shape: markerShape },
           token: createClassroomStudentSession(db, student.id),
         };
       }).immediate());
       if (result.notFound) return send(res, 404, JSON.stringify({ error: 'לא מצאתי כיתה עם הקוד הזה.' }));
+      if (result.ambiguous) return send(res, 409, JSON.stringify({
+        error: 'יש בכיתה יותר מתלמיד/ה אחד/ת בשם הזה. יש לבחור את הסמל האישי המקורי.',
+        markers: result.markers,
+      }));
       return sendWithHeaders(res, 200, JSON.stringify({
         ok: true,
         role: 'student',
         created: result.created,
+        recoveredMarker: result.recoveredMarker,
         student: { id: result.student.id, name: result.student.name, marker: webcodeMarkerPublic(result.marker) },
         classroom: { id: result.classroom.id, name: result.classroom.name, joinCode: result.classroom.join_code, courses: [result.course.id], course: result.course },
         startUrl: result.course.startUrl,
@@ -10215,8 +10806,11 @@ function serveStatic(req, res) {
 
   const subscriptionGateEnabled = subscriptionGateEnabledForRequest(req);
   const profile = subscriptionGateEnabled ? getSummerProfileFromRequest(req) : null;
-  const classroomStudent = subscriptionGateEnabled ? getClassroomStudentFromRequest(req) : null;
-  const classroomTeacher = subscriptionGateEnabled && !classroomStudent ? getClassroomTeacherFromRequest(req) : null;
+  // A teacher may open a course from a browser that still carries an old
+  // student cookie. Teacher identity must win, otherwise the teacher can be
+  // treated as that student and be bounced by the student's lesson limits.
+  const classroomTeacher = getClassroomTeacherFromRequest(req);
+  const classroomStudent = classroomTeacher ? null : getClassroomStudentFromRequest(req);
   const classroomCourse = classroomStudent
     ? classroomCourseForPath(pathname)
     : (classroomTeacher ? classroomTeacherCourseForPath(pathname) : null);
@@ -10227,6 +10821,22 @@ function serveStatic(req, res) {
       ? classroomHasCourse(db, classroomStudent.classroom_id, classroomCourse)
       : teacherHasCourse(db, classroomTeacher.id, classroomCourse)));
   const personalAuthorized = !classroomIdentity && isPaidProfile(profile, pathname);
+
+  if (ext === '.html' && classroomStudent && pathname === '/webcode-play.html') {
+    const requestedLesson = Number(url.searchParams.get('lesson') || 1);
+    const maxLesson = withSummerDb(db => db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(classroomStudent.classroom_id, 'webcode')?.max_lesson || 30);
+    if (Number.isInteger(requestedLesson) && requestedLesson > maxLesson) {
+      return send(res, 423, lockedPage(pathname, null, { lessonAccessRequired: true }), 'text/html; charset=utf-8');
+    }
+  }
+
+  if (ext === '.html' && classroomStudent && ['/sensi-city.html', '/smart-city.html'].includes(pathname)) {
+    const requestedLesson = Number(url.searchParams.get('lesson') || 1);
+    const maxLesson = withSummerDb(db => db.prepare('SELECT max_lesson FROM classroom_course_lesson_limits WHERE classroom_id = ? AND course_id = ?').get(classroomStudent.classroom_id, 'sensi-city')?.max_lesson || 15);
+    if (Number.isInteger(requestedLesson) && requestedLesson > maxLesson) {
+      return send(res, 423, lockedPage(pathname, null, { lessonAccessRequired: true }), 'text/html; charset=utf-8');
+    }
+  }
 
   if (subscriptionGateEnabled && ext === '.html' && classroomCourse && classroomIdentity && !classroomAuthorized) {
     return send(res, 402, lockedPage(pathname, null, { classroomRestricted: true, teacher: Boolean(classroomTeacher) }), 'text/html; charset=utf-8');
@@ -10269,13 +10879,21 @@ function serveStatic(req, res) {
     if (ext === '.html') {
       fs.readFile(filePath, 'utf8', (readErr, html) => {
         if (readErr) return send(res, 500, 'Server error', 'text/plain; charset=utf-8');
-        const baseOutput = injectUserBadge(html);
+        const htmlWithoutFeedbackWidget = html.replace(
+          /<script\b[^>]*\bsrc=["'][^"']*feedback-widget\.js[^"']*["'][^>]*><\/script>\s*/gi,
+          '',
+        );
+        const baseOutput = injectUserBadge(htmlWithoutFeedbackWidget);
         const output = injectClassroomSession(baseOutput, req, pathname);
         send(res, 200, output, 'text/html; charset=utf-8');
       });
       return;
     }
     const type = MIME[ext] || 'application/octet-stream';
+    const isWebCodeRuntimeAsset = pathname === '/js/webcode-lessons.js'
+      || pathname === '/js/classroom-storage-scope.js'
+      || pathname.startsWith('/js/vendor/blockly/');
+    const assetCacheControl = isWebCodeRuntimeAsset ? 'no-store' : 'public, max-age=300';
     const range = parseByteRange(req.headers.range, stat.size);
     if (req.headers.range && !range) {
       res.writeHead(416, {
@@ -10292,7 +10910,7 @@ function serveStatic(req, res) {
         'Content-Length': range.end - range.start + 1,
         'Content-Range': `bytes ${range.start}-${range.end}/${stat.size}`,
         'Accept-Ranges': 'bytes',
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': assetCacheControl,
         'X-Content-Type-Options': 'nosniff',
       });
       fs.createReadStream(filePath, range).pipe(res);
@@ -10302,7 +10920,7 @@ function serveStatic(req, res) {
       'Content-Type': type,
       'Content-Length': stat.size,
       'Accept-Ranges': 'bytes',
-      'Cache-Control': 'public, max-age=300',
+      'Cache-Control': assetCacheControl,
       'X-Content-Type-Options': 'nosniff',
     });
     fs.createReadStream(filePath).pipe(res);

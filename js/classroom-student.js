@@ -1,11 +1,16 @@
 (() => {
   const courseDetails = {
     'sensi-city': { label: 'סנסי בעיר החכמה', href: 'sensi-city.html?lesson=1' },
-    sisi: { label: 'סדרת סיסי לכיתות ב׳', href: 'sisi.html' },
+    sisi: { label: 'סדרת סיסי', href: 'sisi.html' },
+    hanukkah: { label: 'סיסי ואור החנוכה', href: 'hanukkah.html' },
+    'minecraft-hanukkah': { label: 'מיינקראפט חנוכה — הרפתקת הבלוקים', href: 'minecraft-hanukkah.html' },
+    'time-machine': { label: 'סיסי ומכונת הזמן', href: 'time-machine.html' },
     'python-turtle': { label: 'פייתון מצייר', href: 'python-turtle.html' },
     webcode: { label: 'WebCode Lab', href: 'webcode.html' },
     minecraft: { label: 'מיינקראפט קידס: מתכנתים קסמים', href: 'minecraft.html' },
     'craftom-agent': { label: 'אקדמיית ה-Agent', href: 'craftom-school/preview/index.html' },
+    'future-architects': { label: 'אדריכלי המחר', href: 'future-architects.html' },
+    'cyber-city': { label: 'Cyber City Academy', href: 'cyber-city-academy.html' },
   };
 
   const studentName = document.getElementById('classroom-student-name');
