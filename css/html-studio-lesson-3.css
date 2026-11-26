@@ -1,0 +1,11 @@
+.top-link{color:#fff;background:#ffffff18;border:1px solid #ffffff55;border-radius:14px;padding:10px 14px;text-decoration:none;font-weight:800}#sitePreview,#codeEditor{display:block;width:100%;min-height:430px;border:0}#sitePreview{background:#fff}#codeEditor{resize:none;border-radius:14px;padding:14px;background:#0f172a;color:#e2e8f0;font:700 14px/1.55 ui-monospace,monospace;text-align:left;tab-size:2}#codeEditor:focus{outline:4px solid #22d3ee}.concept{padding:15px;border:2px solid #c4b5fd;border-radius:17px;background:#faf5ff;font-weight:700;line-height:1.6}.roles,.choices,.palette{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.roles div,.choices button,.palette button{padding:12px;border:2px solid #cbd5e1;border-radius:13px;background:#fff;font:800 1rem Rubik;cursor:pointer}.rule{direction:ltr;text-align:left;padding:13px;border-radius:13px;background:#0f172a;color:#e2e8f0;font:800 14px/1.7 ui-monospace,monospace}.palette span{display:block;width:34px;height:34px;border-radius:50%;margin:auto}.bug{display:grid;gap:7px}.bug button{direction:ltr;text-align:left;padding:10px;border:2px solid #cbd5e1;border-radius:11px;background:#fff;font:800 13px monospace}.checklist{display:grid;gap:5px}.checklist span{padding:7px;border-radius:9px;background:#f1f5f9;font-weight:800}.checklist .done{background:#dcfce7;color:#166534}.callout{padding:11px;border-radius:12px;background:#ecfeff;color:#155e75;font-weight:800}.qce-gate:not(.is-open) .qce-dock-toggle{bottom:82px}
+
+/* Keep the current mission visible without spending a large part of the screen on it. */
+.mission-card{min-height:0!important;padding:7px 14px!important;gap:10px!important;margin:8px 0!important}
+.mission-mascot{font-size:30px!important}
+.mission-card>div:nth-child(2){gap:1px!important}
+.mission-kicker{padding:2px 8px;font-size:12px}
+.mission-card h2{margin:0!important;font-size:20px!important}
+.mission-card p{font-size:14px!important;line-height:1.25}
+
+@media(max-width:850px){.roles,.choices,.palette{grid-template-columns:1fr}#sitePreview,#codeEditor{min-height:340px}.top-link{display:none}.qce-gate:not(.is-open) .qce-dock-toggle{bottom:112px}.mission-card{padding:6px 10px!important}.mission-mascot{font-size:27px!important}.mission-card h2{font-size:18px!important}.mission-card p{font-size:13px!important}}
