@@ -784,7 +784,11 @@ assertIncludes(
   'dir="rtl"',
   "lesson 6 quiz and page should explicitly use RTL",
 );
-assertIncludes(lesson6, 'href="https://quiz.orma-ai.com/host"');
+assertIncludes(lesson6, 'href="https://quiz.orma-ai.com/"');
+assert.ok(
+  !lesson6.includes('href="https://quiz.orma-ai.com/host"'),
+  "lesson 6 student page must not open the instructor host",
+);
 assertIncludes(lesson6, "בחרו מהרשימה את החידון „אבטחת מכשירים ניידים”");
 assertIncludes(
   lesson6,
@@ -928,94 +932,41 @@ assertIncludes(lesson7, "Queue Processing");
 assertIncludes(lesson7, "Scrubbing Center");
 assertIncludes(lesson7, "לא שולחים תעבורה לאתרים אמיתיים");
 assertIncludes(lesson7, 'data-title="1. למה האתר נפל?"');
-assertIncludes(lesson7, 'data-title="7. חידון מסכם"');
+assertIncludes(lesson7, 'data-title="7. חידון כיתתי"');
 assertIncludes(lesson7, 'data-title="8. פרויקט סיום וסיכום"');
-assertIncludes(
-  lesson7,
-  'id="quizCheck" type="button" disabled',
-  "lesson 7 quiz check should start locked until a choice is selected",
+assertIncludes(lesson7, 'href="https://quiz.orma-ai.com/"');
+assert.ok(
+  !lesson7.includes('href="https://quiz.orma-ai.com/host"'),
+  "lesson 7 student page must not open the instructor host",
 );
 assertIncludes(
   lesson7,
-  'id="quizNext" type="button" disabled',
-  "lesson 7 quiz next should stay locked until the answer is checked",
+  "השאלות מוצגות במערכת החידון ואינן מופיעות בלומדה",
+  "lesson 7 should direct students to the external quiz without embedding questions",
 );
 assertIncludes(
   lesson7,
-  "const KEY='ortCyberLesson7.v3'",
-  "lesson 7 should version saved state after expanding the quiz",
+  "state.quizLaunched",
+  "lesson 7 quiz stage should complete after opening the student quiz",
 );
 assertIncludes(
   lesson7,
-  "const OLD_KEY='ortCyberLesson7.v2'",
-  "lesson 7 should migrate the previous three-question quiz state",
+  "const KEY='ortCyberLesson7.v4'",
+  "lesson 7 should version saved state after replacing the embedded quiz",
 );
 assertIncludes(
   lesson7,
-  "const LEGACY_KEY='ortCyberLesson7.v1'",
-  "lesson 7 should retain the original saved lesson migration",
+  "const OLD_KEY='ortCyberLesson7.v3'",
+  "lesson 7 should migrate the previous lesson state",
 );
 assertIncludes(
   lesson7,
-  "else if(previous) state={...initial,...previous,quiz:{...initial.quiz}}",
-  "lesson 7 should preserve lesson work but reset an older partial quiz",
+  "const ORIGINAL_KEY='ortCyberLesson7.v1'",
+  "lesson 7 should retain the original saved lesson migration path",
 );
-assertIncludes(lesson7, "מהו שרת?");
-assertIncludes(lesson7, "מהי מתקפת DoS?");
-assertIncludes(lesson7, "מה עושה מנגנון Rate Limiting?");
-assertIncludes(lesson7, "מה עושה Scrubbing Center בזמן מתקפת DDoS?");
-assertIncludes(lesson7, "מתקפת DDoS מבוזרת ממחשבים רבים");
-const lesson7QuizBlock =
-  lesson7.match(/const quizQuestions=\[([\s\S]*?)\n  \];/)?.[1] || "";
-const lesson7QuizQuestions = new Script(
-  `[${lesson7QuizBlock}]`,
-).runInNewContext();
-assert.equal(
-  (lesson7QuizBlock.match(/\{question:'/g) || []).length,
-  13,
-  "lesson 7 quiz should include exactly thirteen transcribed questions",
-);
-assert.equal(
-  (lesson7QuizBlock.match(/options:\[/g) || []).length,
-  13,
-  "every lesson 7 quiz question should include options",
-);
-assert.equal(
-  (lesson7QuizBlock.match(/answer:\d/g) || []).length,
-  13,
-  "every lesson 7 quiz question should define one correct answer",
-);
-assert.equal(
-  (lesson7QuizBlock.match(/explain:'/g) || []).length,
-  13,
-  "every lesson 7 quiz question should include an explanation",
-);
-assert.deepEqual(
-  Array.from(lesson7QuizQuestions, (question) => question.options.length),
-  Array(13).fill(4),
-  "each lesson 7 quiz question should preserve all four options",
-);
-lesson7QuizQuestions.forEach((question, index) => {
-  assert.ok(
-    Number.isInteger(question.answer) &&
-      question.answer >= 0 &&
-      question.answer < question.options.length,
-    `lesson 7 quiz question ${index + 1} should define a valid correct answer`,
-  );
-  assert.ok(
-    question.explain.trim().length > 0,
-    `lesson 7 quiz question ${index + 1} should include non-empty feedback`,
-  );
-});
-assertIncludes(
-  lesson7,
-  "button.disabled=Boolean(saved.checked)",
-  "lesson 7 quiz should lock all options after checking",
-);
-assertIncludes(
-  lesson7,
-  "if(optionIndex===item.answer)button.classList.add('correct')",
-  "lesson 7 quiz should reveal the correct answer",
+assert.ok(
+  !lesson7.includes("const quizQuestions="),
+  "lesson 7 student page should not contain embedded quiz questions",
 );
 assert.ok(
   !/data-title="[^"]*(?:דק|שלב [אבגדהו])/.test(lesson7),
@@ -1091,14 +1042,17 @@ assertIncludes(slides7, "סיכום · 5 דקות");
 assertIncludes(slides7, 'id="prevBtn"');
 assertIncludes(slides7, 'id="nextBtn"');
 assertIncludes(slides7, "addEventListener('touchend'");
+assertIncludes(slides7, 'href="https://quiz.orma-ai.com/host"');
+assertIncludes(slides7, "זהו קישור המדריך בלבד");
+assertIncludes(slides7, 'href="ort-cyber-lesson-7.html#step-8"');
 assert.equal(
   (slides7.match(/<section class="slide/g) || []).length,
-  15,
-  "slides 7 should preserve the 14-slide source journey and add the lesson-plan threat map",
+  16,
+  "slides 7 should add the instructor quiz slide between slides 13 and 14",
 );
 assert.equal(
   (slides7.match(/<div class="notes">/g) || []).length,
-  15,
+  16,
   "every lesson 7 slide should include instructor notes",
 );
 assert.ok(
