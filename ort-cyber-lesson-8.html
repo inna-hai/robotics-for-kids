@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>מפגש 8 · מסכמים ומתכננים פרויקט סייבר</title>
+    <link rel="stylesheet" href="css/platform-home-link.css" />
+    <style>
+      :root {
+        --page: #06111f;
+        --panel: #102038;
+        --card: #172b48;
+        --line: #355276;
+        --ink: #f5f9ff;
+        --muted: #b9c7da;
+        --cyan: #43d9ff;
+        --green: #55e39a;
+        --yellow: #ffd166;
+        --red: #ff637d;
+        --violet: #a88cff;
+        --shadow: 0 22px 65px rgba(0, 0, 0, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Rubik, Arial, sans-serif;
+        background:
+          radial-gradient(
+            circle at 12% 0,
+            rgba(42, 122, 196, 0.28),
+            transparent 30rem
+          ),
+          linear-gradient(180deg, #05101d, #0d1728 55%, #08111e);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      .shell {
+        width: min(1400px, calc(100% - 26px));
+        margin: auto;
+        padding: 16px 0 44px;
+      }
+      .topbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+        background: rgba(7, 17, 31, 0.94);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 8px;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--cyan), #3c65de);
+        display: grid;
+        place-items: center;
+        font-size: 1.8rem;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(1.2rem, 2.4vw, 2rem);
+        line-height: 1.15;
+      }
+      .brand p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .actions,
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: var(--cyan);
+        color: #04121f;
+        text-decoration: none;
+        border: 0;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .btn.secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .btn.good {
+        background: var(--green);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .hero-main,
+      .stat,
+      .panel {
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .hero-main {
+        background: linear-gradient(135deg, #0d3151, #174779 55%, #383182);
+        border-radius: 30px;
+        padding: 28px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-main:after {
+        content: "🧩";
+        position: absolute;
+        left: 20px;
+        bottom: -45px;
+        font-size: 12rem;
+        opacity: 0.12;
+      }
+      .kicker {
+        display: inline-flex;
+        align-self: flex-start;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-weight: 900;
+      }
+      .hero h2 {
+        margin: 12px 0;
+        font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+      .hero p {
+        font-weight: 800;
+        color: #e8f4ff;
+        margin: 0;
+      }
+      .stats {
+        display: grid;
+        gap: 10px;
+      }
+      .stat {
+        background: var(--panel);
+        border-radius: 22px;
+        padding: 17px;
+      }
+      .stat b {
+        display: block;
+        color: #9cecff;
+        font-size: 1.2rem;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr) 290px;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .panel {
+        background: rgba(16, 32, 56, 0.96);
+        border-radius: 26px;
+        padding: 17px;
+      }
+      .sidebar,
+      .support {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+      .progress {
+        display: grid;
+        gap: 8px;
+      }
+      .progress button {
+        background: #172b48;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 10px;
+        text-align: right;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .progress button.active {
+        background: #17506d;
+        border-color: var(--cyan);
+      }
+      .progress button.done {
+        background: #164631;
+        border-color: var(--green);
+      }
+      .step {
+        display: none;
+      }
+      .step.active {
+        display: block;
+      }
+      .step h2 {
+        font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+        line-height: 1.12;
+        margin: 0 0 8px;
+      }
+      .lead {
+        color: var(--muted);
+        font-weight: 800;
+        margin: 0 0 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 15px;
+        min-width: 0;
+      }
+      .card h3 {
+        margin: 0 0 7px;
+        color: #9cecff;
+      }
+      .card p,
+      .card li {
+        font-weight: 700;
+        color: #dce7f6;
+      }
+      .card ul,
+      .card ol {
+        margin: 0;
+        padding-inline-start: 22px;
+      }
+      .callout {
+        border-right: 6px solid var(--cyan);
+        background: #153453;
+        border-radius: 18px;
+        padding: 13px 15px;
+        margin: 13px 0;
+        font-weight: 900;
+      }
+      .warning {
+        border-right-color: var(--red);
+        background: #411a2a;
+      }
+      .success {
+        border-right-color: var(--green);
+        background: #153c2c;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .field label {
+        display: block;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid #56739a;
+        border-radius: 14px;
+        padding: 11px 12px;
+        background: #09172a;
+        color: var(--ink);
+        font-size: 16px;
+      }
+      textarea {
+        min-height: 86px;
+        resize: vertical;
+      }
+      .choice-row {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .choice {
+        border: 1px solid var(--line);
+        background: #0d1e34;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 9px 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .choice[aria-pressed="true"] {
+        background: #195675;
+        border-color: var(--cyan);
+      }
+      .feedback {
+        display: none;
+        margin-top: 9px;
+        border-radius: 14px;
+        padding: 10px;
+        font-weight: 800;
+      }
+      .feedback.show {
+        display: block;
+        background: #153c2c;
+      }
+      .check {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        background: #172b48;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 10px;
+        margin-top: 13px;
+        font-weight: 800;
+      }
+      .check input {
+        width: auto;
+        margin-top: 5px;
+      }
+      .check input:disabled {
+        opacity: 1;
+        accent-color: var(--green);
+      }
+      .hint {
+        display: block;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-top: 5px;
+      }
+      .support-list {
+        display: grid;
+        gap: 8px;
+      }
+      .support-list div {
+        background: #172b48;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 10px;
+        font-weight: 800;
+      }
+      .support-list b {
+        display: block;
+        color: #9cecff;
+      }
+      .rubric {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+      }
+      .rubric div {
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 800;
+      }
+      .save {
+        color: #c8ffe2;
+        font-weight: 800;
+        font-size: 0.9rem;
+        min-height: 1.5em;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-weight: 900;
+        margin-top: 16px;
+      }
+      .topic-card {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+      }
+      .topic-card input {
+        width: auto;
+        margin-top: 6px;
+        accent-color: var(--cyan);
+      }
+      .summary-card {
+        white-space: pre-wrap;
+        background: #09172a;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        min-height: 120px;
+      }
+      .btn:focus-visible,
+      .progress button:focus-visible,
+      .choice:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar,
+        .support {
+          position: static;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .support-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 14px, 700px);
+        }
+        .topbar {
+          position: static;
+          grid-template-columns: 1fr;
+          padding: 11px;
+          border-radius: 20px;
+        }
+        .actions {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .brand p {
+          display: none;
+        }
+        .hero-main {
+          min-height: 240px;
+          padding: 22px;
+        }
+        .hero-main:after {
+          font-size: 8rem;
+        }
+        .grid,
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .support-list {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 13px;
+        }
+        .choice-row {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .choice {
+          border-radius: 14px;
+          min-height: 46px;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+        }
+        .topbar,
+        .sidebar,
+        .support,
+        .actions,
+        .platform-home-link {
+          display: none !important;
+        }
+        .layout {
+          display: block;
+        }
+        .step {
+          display: block;
+        }
+        .panel {
+          box-shadow: none;
+        }
+        .summary-card {
+          color: #111;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      class="platform-home-link"
+      href="ort-courses.html"
+      aria-label="חזרה לקורסי אורט"
+      ><span class="platform-home-icon" aria-hidden="true">🏠</span
+      ><span class="platform-home-text">קורסי אורט</span></a
+    >
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">🛡️</div>
+          <div>
+            <h1>סייבר לרשת אורט · מפגש 8</h1>
+            <p>סיכום הקורס והכנה למטלת הסיום</p>
+            <div class="save" id="saveStatus" role="status" aria-live="polite">
+              העבודה נשמרת אוטומטית במכשיר זה
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn secondary" href="ort-courses.html">עמוד אורט</a
+          ><a class="btn secondary" href="ort-cyber-slides-8.html">מצגת מדריך</a
+          ><button class="btn" type="button" onclick="window.print()">
+            הדפסה / PDF</button
+          ><button class="btn secondary" type="button" id="resetBtn">
+            איפוס
+          </button>
+        </div>
+      </header>
+      <section class="hero">
+        <div class="hero-main">
+          <span class="kicker">מפגש 8 · כיתות ז׳–ט׳</span>
+          <h2>מחברים את<br />פאזל הסייבר</h2>
+          <p>
+            מסכמים שבעה נושאים, בוחרים אתגר ומתכננים תוצר מסכם שאפשר לבנות
+            ולהציג.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b>מטרת המפגש</b>להבין כיצד נושאי הקורס מתחברים למערכת הגנה אחת.
+          </div>
+          <div class="stat">
+            <b>תוצר היום</b>כרטיס תכנון לפרויקט: רעיון, כלי, שני נושאי סייבר
+            וזרימת מסכים.
+          </div>
+          <div class="stat">
+            <b>הגשה מסכמת</b>אפליקציה או מצגת אינטראקטיבית, בצירוף מסמך הסבר
+            קצר.
+          </div>
+        </div>
+      </section>
+      <main class="layout">
+        <aside class="panel sidebar">
+          <h3>התקדמות</h3>
+          <div class="progress" id="nav"></div>
+          <div class="callout success" id="scoreBox">
+            0 מתוך 8 שלבים הושלמו.
+          </div>
+        </aside>
+        <section class="panel" id="workspace">
+          <article class="step active" data-title="1. מסע הסייבר">
+            <h2 tabindex="-1">מה נשאר איתכם מהקורס?</h2>
+            <p class="lead">
+              בחרו לפחות שלושה נושאים שאתם זוכרים היטב, ואז כתבו תובנה אחת
+              משמעותית.
+            </p>
+            <div class="grid" id="topicGrid">
+              <label class="card topic-card"
+                ><input type="checkbox" value="מבוא לאבטחת מידע" /><span
+                  ><b>1 · אבטחת מידע</b><br />סודיות, שלמות וזמינות.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="סיסמאות ואימות" /><span
+                  ><b>2 · סיסמאות ואימות</b><br />סיסמה חזקה ו־2FA.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="פישינג והנדסה חברתית" /><span
+                  ><b>3 · פישינג</b><br />זיהוי לחץ, התחזות וקישורים
+                  חשודים.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="רשתות ו־VPN" /><span
+                  ><b>4 · רשתות ו־VPN</b><br />תקשורת ומנהרה מוצפנת.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="הצפנה" /><span
+                  ><b>5 · הצפנה</b><br />מידע קריא רק למי שיש לו מפתח.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="אבטחת מכשירים" /><span
+                  ><b>6 · אבטחת מכשירים</b><br />עדכונים, הרשאות ופרטיות.</span
+                ></label
+              ><label class="card topic-card"
+                ><input type="checkbox" value="DoS ו־DDoS" /><span
+                  ><b>7 · DoS ו־DDoS</b><br />עומס, זמינות ושכבות הגנה.</span
+                ></label
+              >
+            </div>
+            <div class="field">
+              <label for="courseInsight"
+                >הדבר החשוב ביותר שלמדתי בקורס הוא...</label
+              ><textarea
+                id="courseInsight"
+                data-save="courseInsight"
+              ></textarea>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="0" disabled /> בחרתי שלושה
+              נושאים וניסחתי תובנה.</label
+            >
+          </article>
+          <article class="step" data-title="2. פאזל הסייבר">
+            <h2 tabindex="-1">איך הכול מתחבר?</h2>
+            <p class="lead">
+              השלימו במילים שלכם את ארבעת החיבורים. אין תשובה יחידה, אבל ההסבר
+              צריך להיות הגיוני.
+            </p>
+            <div class="grid">
+              <div class="card">
+                <h3>🔑 סיסמאות ↔ הנדסה חברתית</h3>
+                <p>איך אפשר לעקוף סיסמה בלי לפצח אותה?</p>
+                <textarea
+                  aria-label="הסבר לקשר בין סיסמאות להנדסה חברתית"
+                  data-save="linkPassword"
+                ></textarea>
+              </div>
+              <div class="card">
+                <h3>🔒 VPN ↔ הצפנה</h3>
+                <p>כיצד הצפנה מגינה על התעבורה?</p>
+                <textarea
+                  aria-label="הסבר לקשר בין VPN להצפנה"
+                  data-save="linkVpn"
+                ></textarea>
+              </div>
+              <div class="card">
+                <h3>📱 מכשירים ↔ DDoS</h3>
+                <p>כיצד מכשיר לא מאובטח עלול להפוך לחלק מהתקפה?</p>
+                <textarea
+                  aria-label="הסבר לקשר בין מכשירים ל-DDoS"
+                  data-save="linkDevice"
+                ></textarea>
+              </div>
+              <div class="card">
+                <h3>🛡️ אבטחת מידע ↔ הכול</h3>
+                <p>למה אבטחת מידע היא המטרייה הגדולה?</p>
+                <textarea
+                  aria-label="הסבר לקשר בין אבטחת מידע לכל הנושאים"
+                  data-save="linkAll"
+                ></textarea>
+              </div>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="1" disabled /> הסברתי את ארבעת
+              החיבורים.</label
+            >
+          </article>
+          <article class="step" data-title="3. חידון מסכם">
+            <h2 tabindex="-1">חידון סיכום הקורס</h2>
+            <p class="lead">
+              החידון מסכם את הנושאים המרכזיים שלמדנו בשבעת המפגשים.
+            </p>
+            <div class="callout">
+              <strong>לפני שמתחילים:</strong> ברשימת החידונים יש לבחור את החידון
+              בשם <strong>„סייבר שאלון מסכם”</strong>.
+            </div>
+            <a
+              class="btn"
+              id="quizLink"
+              href="https://quiz.orma-ai.com/host"
+              target="_blank"
+              rel="noopener"
+              >פתיחת החידון המסכם ↗</a
+            >
+            <div
+              class="feedback"
+              id="quizFeedback"
+              role="status"
+              aria-live="polite"
+            >
+              החידון נפתח בחלון חדש. חזרו לכאן לאחר הסיום.
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="2" disabled /> פתחתי את החידון
+              המסכם.</label
+            >
+          </article>
+          <article class="step" data-title="4. מה מגישים?">
+            <h2 tabindex="-1">מטלת הסיום: שני חלקים</h2>
+            <p class="lead">
+              התוצר צריך להראות הבנה, קבלת החלטות וזרימת פעולה ברורה.
+            </p>
+            <div class="grid">
+              <div class="card">
+                <h3>1️⃣ תוצר אינטראקטיבי</h3>
+                <ul>
+                  <li>אפליקציה או מצגת אינטראקטיבית</li>
+                  <li>לפחות שני נושאי סייבר</li>
+                  <li>4–5 מסכים מספיקים</li>
+                  <li>בחירה, תגובה או התאמה שהמשתמש מבצע</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>2️⃣ מסמך הסבר קצר</h3>
+                <ul>
+                  <li>מה בנינו ולמי</li>
+                  <li>אילו שני נושאים שילבנו</li>
+                  <li>איך עובדת זרימת הפעולה</li>
+                  <li>מה למדנו ומה שיפרנו</li>
+                </ul>
+              </div>
+            </div>
+            <div class="rubric">
+              <div>הבנת איומים</div>
+              <div>25</div>
+              <div>תכנון מערכת</div>
+              <div>25</div>
+              <div>יצירתיות</div>
+              <div>20</div>
+              <div>בהירות</div>
+              <div>15</div>
+              <div>שיתוף פעולה</div>
+              <div>10</div>
+              <div>שימוש בכלים</div>
+              <div>5</div>
+            </div>
+            <div class="field">
+              <label for="briefExplain"
+                >הסבירו במשפט: למה צריך גם תוצר וגם מסמך הסבר?</label
+              ><textarea id="briefExplain" data-save="briefExplain"></textarea>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="3" disabled /> הבנתי את שני
+              חלקי ההגשה ואת המחוון.</label
+            >
+          </article>
+          <article class="step" data-title="5. בוחרים כיוון">
+            <h2 tabindex="-1">איזה פרויקט תרצו לבנות?</h2>
+            <p class="lead">
+              בחרו אפשרות אחת. אפשר לשנות בהמשך, אבל מתחילים מרעיון ברור.
+            </p>
+            <div class="grid3" id="projectChoices">
+              <button
+                class="card choice"
+                type="button"
+                data-project="מערכת הגנה לבית חכם"
+                aria-pressed="false"
+              >
+                <h3>🏠 בית חכם מוגן</h3>
+                <p>
+                  המשתמש בוחר כיצד להגן על מצלמה, מנעול, חיישן או רשת ביתית.
+                </p></button
+              ><button
+                class="card choice"
+                type="button"
+                data-project="סימולטור החלטות סייבר"
+                aria-pressed="false"
+              >
+                <h3>🧭 סימולטור החלטות</h3>
+                <p>
+                  תרחיש סייבר, כמה תגובות אפשריות ומשוב על כל החלטה.
+                </p></button
+              ><button
+                class="card choice"
+                type="button"
+                data-project="סייבר-מאץ׳"
+                aria-pressed="false"
+              >
+                <h3>🧩 סייבר־מאץ׳</h3>
+                <p>משחק התאמה בין איום, סימן אזהרה, הגנה ותגובה בטוחה.</p>
+              </button>
+            </div>
+            <div class="field">
+              <label for="projectAudience"
+                >למי הפרויקט מיועד ומה המשתמש אמור ללמוד?</label
+              ><textarea
+                id="projectAudience"
+                data-save="projectAudience"
+              ></textarea>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="4" disabled /> בחרתי כיוון
+              והגדרתי קהל ומטרת למידה.</label
+            >
+          </article>
+          <article class="step" data-title="6. מכירים את הכלים">
+            <h2 tabindex="-1">איזה כלי מתאים למה שרוצים לבנות?</h2>
+            <p class="lead">
+              בזמן ההדגמה בדקו לא רק מה נראה מרשים, אלא איזה כלי מאפשר ליצור את
+              הפעולה שהמשתמש צריך לבצע.
+            </p>
+            <div class="grid">
+              <div class="card">
+                <h3>Base44 · אפליקציית בחירה</h3>
+                <p>
+                  <strong>מה מדגימים:</strong> יצירת מסך, כפתור בחירה ומסך
+                  תוצאה.
+                </p>
+                <p>
+                  <strong>מתאים במיוחד:</strong> סימולטור החלטות, שאלון או משחק
+                  עם מסלולים ותוצאות.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Lovable · דפים ותהליך</h3>
+                <p>
+                  <strong>מה מדגימים:</strong> תיאור מסך, יצירת ממשק וחיבור בין
+                  מסכים.
+                </p>
+                <p>
+                  <strong>מתאים במיוחד:</strong> מערכת בית חכם, תרחיש חזותי או
+                  אפליקציה עם כמה שלבים.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Canva / Gamma · מצגת אינטראקטיבית</h3>
+                <p>
+                  <strong>מה מדגימים:</strong> שקף פתיחה, קישור או כפתור ומעבר
+                  לתוצאה.
+                </p>
+                <p>
+                  <strong>מתאים במיוחד:</strong> סיפור מסועף או הדמיה ברורה
+                  שאינה דורשת לוגיקה מורכבת.
+                </p>
+              </div>
+              <div class="card">
+                <h3>GPT · עוזר לחשיבה ולניסוח</h3>
+                <p>
+                  <strong>מה מדגימים:</strong> בקשה לתרחיש, בדיקת דיוק ושיפור
+                  הניסוח.
+                </p>
+                <p>
+                  <strong>חשוב:</strong> GPT מסייע ברעיונות; אתם אחראים לעובדות,
+                  להחלטות ולתוצר.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              בכל הדגמה חפשו ארבעה חלקים:
+              <strong
+                >מסך פתיחה ← פעולה של המשתמש ← תגובת המערכת ← דרך לבדוק שהכול
+                עובד.</strong
+              >
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="demoTool"
+                  >לפי ההדגמה, איזה כלי נראה כרגע המתאים ביותר לפרויקט
+                  שלכם?</label
+                ><select id="demoTool" data-save="demoTool">
+                  <option value="">בחרו כלי</option>
+                  <option>Base44</option>
+                  <option>Lovable</option>
+                  <option>Canva / Gamma</option>
+                  <option>עוד לא החלטנו</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="demoReason"
+                  >איזו פעולה אחת ראיתם בהדגמה, ואיך היא תשרת את הפרויקט
+                  שלכם?</label
+                ><textarea
+                  id="demoReason"
+                  data-save="demoReason"
+                  placeholder="לדוגמה: ראינו איך כפתור מוביל למסך תוצאה, וזה יאפשר לנו להציג משוב על החלטת אבטחה."
+                ></textarea>
+              </div>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="5" disabled /> צפיתי בהדגמה
+              ובחרתי כלי עם נימוק.</label
+            >
+          </article>
+          <article class="step" data-title="7. מתכננים תוצר">
+            <h2 tabindex="-1">כרטיס התכנון שלכם</h2>
+            <p class="lead">
+              בחרו כלי ושני נושאי סייבר לפחות. אחר כך תכננו זרימה של 4–5 מסכים.
+            </p>
+            <div class="grid">
+              <div class="field">
+                <label for="buildTool">כלי הבנייה</label
+                ><select id="buildTool" data-save="buildTool">
+                  <option value="">בחרו כלי</option>
+                  <option>Base44</option>
+                  <option>Lovable</option>
+                  <option>Canva</option>
+                  <option>Gamma</option>
+                  <option>כלי אחר</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="teamMode">אופן העבודה</label
+                ><select id="teamMode" data-save="teamMode">
+                  <option value="">בחרו</option>
+                  <option>יחיד/ה</option>
+                  <option>זוג</option>
+                  <option>קבוצה</option>
+                </select>
+              </div>
+            </div>
+            <p><strong>בחרו לפחות שני נושאי סייבר:</strong></p>
+            <div class="choice-row" id="finalTopics"></div>
+            <div class="field">
+              <label for="screenFlow"
+                >זרימת המסכים: מה רואים ועושים בכל מסך?</label
+              ><textarea
+                id="screenFlow"
+                data-save="screenFlow"
+                placeholder="מסך 1: פתיחה...&#10;מסך 2: תרחיש...&#10;מסך 3: שתי בחירות...&#10;מסך 4: משוב וסיכום..."
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="cyberLogic"
+                >איך שני נושאי הסייבר שבחרתם משפיעים על ההחלטות או המשוב?</label
+              ><textarea id="cyberLogic" data-save="cyberLogic"></textarea>
+            </div>
+            <div class="field">
+              <label for="testPlan"
+                >בדיקת הצלחה: איזו פעולה תנסו כדי לוודא שהתוצר עובד?</label
+              ><textarea id="testPlan" data-save="testPlan"></textarea>
+            </div>
+            <div class="callout">
+              GPT יכול לעזור ברעיונות ובניסוח, אבל אתם בודקים את הדיוק, בוחרים
+              את ההחלטות ומסבירים את החשיבה.
+            </div>
+            <button class="btn secondary" id="buildSummary" type="button">
+              יצירת כרטיס תכנון
+            </button>
+            <div class="summary-card" id="planSummary" aria-live="polite">
+              כרטיס התכנון יופיע כאן.
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="6" disabled /> תכננתי כלי, שני
+              נושאים, זרימת מסכים ובדיקה.</label
+            >
+          </article>
+          <article class="step" data-title="8. מוכנים להתחיל">
+            <h2 tabindex="-1">בדיקת מוכנות ומשימת הבית</h2>
+            <p class="lead">עברו על הרשימה לפני שמתחילים לבנות.</p>
+            <div class="grid">
+              <div class="card">
+                <h3>✅ בתוצר</h3>
+                <ul>
+                  <li>רעיון וקהל יעד ברורים</li>
+                  <li>לפחות שני נושאי סייבר</li>
+                  <li>4–5 מסכים עם זרימה הגיונית</li>
+                  <li>פעולה שהמשתמש מבצע ומשוב שהוא מקבל</li>
+                  <li>בדיקה אחת שמוכיחה שהתוצר עובד</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>📝 במסמך ההסבר</h3>
+                <ul>
+                  <li>מה עשינו</li>
+                  <li>אילו שני נושאים שילבנו</li>
+                  <li>כיצד התוצר עובד</li>
+                  <li>מה למדנו ומה היינו משפרים</li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout success">
+              משימת הבית: להתחיל לבנות את התוצר, להכין מסמך הסבר קצר ולשמור
+              קישור או קובץ שניתן לפתוח.
+            </div>
+            <div class="field">
+              <label for="firstAction"
+                >מה תהיה הפעולה הראשונה שלכם מיד אחרי המפגש?</label
+              ><textarea id="firstAction" data-save="firstAction"></textarea>
+            </div>
+            <label class="check"
+              ><input type="checkbox" data-done="7" disabled /> הגדרתי צעד ראשון
+              ברור להמשך העבודה.</label
+            >
+          </article>
+          <div class="row" style="margin-top: 16px">
+            <button class="btn secondary" id="prevBtn" type="button">
+              הקודם</button
+            ><button class="btn" id="nextBtn" type="button">הבא</button>
+          </div>
+        </section>
+        <aside class="panel support">
+          <h3>ארגז כלים</h3>
+          <div class="support-list">
+            <div><b>Base44</b>זרימות בחירה, מסכים ותוצאות.</div>
+            <div><b>Lovable</b>דפים ומערכות אינטראקטיביות.</div>
+            <div><b>Canva / Gamma</b>מצגת אינטראקטיבית ברורה.</div>
+            <div><b>GPT</b>רעיונות, תרחישים וניסוח — לאחר בדיקתכם.</div>
+            <div><b>כלל זהב</b>מתחילים פשוט, בודקים ואז משפרים.</div>
+          </div>
+        </aside>
+      </main>
+      <p class="footer">ORT Cyber · מסכמים ידע והופכים אותו לתוצר</p>
+    </div>
+    <script>
+      (() => {
+        "use strict";
+        const KEY = "ortCyberLesson8.v2",
+          topicNames = [
+            "מבוא לאבטחת מידע",
+            "סיסמאות ואימות",
+            "פישינג והנדסה חברתית",
+            "רשתות ו־VPN",
+            "הצפנה",
+            "אבטחת מכשירים",
+            "DoS ו־DDoS",
+          ];
+        const initial = {
+          fields: {},
+          recapTopics: [],
+          finalTopics: [],
+          project: "",
+          quizLaunched: false,
+        };
+        let state = { ...initial };
+        try {
+          state = {
+            ...initial,
+            ...JSON.parse(localStorage.getItem(KEY) || "{}"),
+          };
+        } catch {}
+        const steps = [...document.querySelectorAll(".step")],
+          nav = document.getElementById("nav"),
+          saveStatus = document.getElementById("saveStatus"),
+          scoreBox = document.getElementById("scoreBox"),
+          prevBtn = document.getElementById("prevBtn"),
+          nextBtn = document.getElementById("nextBtn"),
+          resetBtn = document.getElementById("resetBtn"),
+          quizFeedback = document.getElementById("quizFeedback"),
+          planSummary = document.getElementById("planSummary");
+        let index = 0;
+        function value(id) {
+          return document.getElementById(id)?.value.trim() || "";
+        }
+        function long(id, n) {
+          return value(id).length >= n;
+        }
+        function completion() {
+          return [
+            state.recapTopics.length >= 3 && long("courseInsight", 20),
+            ["linkPassword", "linkVpn", "linkDevice", "linkAll"].every((id) =>
+              long(id, 18),
+            ),
+            state.quizLaunched,
+            long("briefExplain", 24),
+            Boolean(state.project) && long("projectAudience", 24),
+            Boolean(value("demoTool")) && long("demoReason", 30),
+            Boolean(value("buildTool")) &&
+              Boolean(value("teamMode")) &&
+              state.finalTopics.length >= 2 &&
+              long("screenFlow", 60) &&
+              long("cyberLogic", 35) &&
+              long("testPlan", 24),
+            long("firstAction", 20),
+          ];
+        }
+        function save() {
+          state.fields = {};
+          document
+            .querySelectorAll("[data-save]")
+            .forEach((el) => (state.fields[el.dataset.save] = el.value));
+          localStorage.setItem(KEY, JSON.stringify(state));
+          saveStatus.textContent = "נשמר ✓";
+          setTimeout(
+            () => (saveStatus.textContent = "העבודה נשמרת אוטומטית במכשיר זה"),
+            900,
+          );
+          update();
+        }
+        function update() {
+          const done = completion();
+          document
+            .querySelectorAll("[data-done]")
+            .forEach((el) => (el.checked = done[Number(el.dataset.done)]));
+          [...nav.children].forEach((button, i) => {
+            button.classList.toggle("active", i === index);
+            button.classList.toggle("done", done[i]);
+          });
+          scoreBox.textContent = `${done.filter(Boolean).length} מתוך ${steps.length} שלבים הושלמו.`;
+          prevBtn.disabled = index === 0;
+          nextBtn.textContent =
+            index === steps.length - 1 ? "חזרה להתחלה" : "הבא";
+        }
+        function show(i) {
+          index = (i + steps.length) % steps.length;
+          steps.forEach((step, n) =>
+            step.classList.toggle("active", n === index),
+          );
+          update();
+          steps[index].querySelector("h2")?.focus();
+          history.replaceState(null, "", `#step-${index + 1}`);
+        }
+        steps.forEach((step, i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = step.dataset.title;
+          button.addEventListener("click", () => show(i));
+          nav.appendChild(button);
+        });
+        document.querySelectorAll("[data-save]").forEach((el) => {
+          el.value = state.fields?.[el.dataset.save] || "";
+          el.addEventListener("input", save);
+          el.addEventListener("change", save);
+        });
+        document.querySelectorAll("#topicGrid input").forEach((input) => {
+          input.checked = state.recapTopics.includes(input.value);
+          input.addEventListener("change", () => {
+            state.recapTopics = [
+              ...document.querySelectorAll("#topicGrid input:checked"),
+            ].map((el) => el.value);
+            save();
+          });
+        });
+        const finalTopics = document.getElementById("finalTopics");
+        topicNames.forEach((name) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "choice";
+          button.textContent = name;
+          button.setAttribute(
+            "aria-pressed",
+            String(state.finalTopics.includes(name)),
+          );
+          button.addEventListener("click", () => {
+            const set = new Set(state.finalTopics);
+            set.has(name) ? set.delete(name) : set.add(name);
+            state.finalTopics = [...set];
+            button.setAttribute("aria-pressed", String(set.has(name)));
+            save();
+          });
+          finalTopics.appendChild(button);
+        });
+        document.querySelectorAll("[data-project]").forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(state.project === button.dataset.project),
+          );
+          button.addEventListener("click", () => {
+            state.project = button.dataset.project;
+            document
+              .querySelectorAll("[data-project]")
+              .forEach((item) =>
+                item.setAttribute("aria-pressed", String(item === button)),
+              );
+            save();
+          });
+        });
+        document.getElementById("quizLink").addEventListener("click", () => {
+          state.quizLaunched = true;
+          quizFeedback.classList.add("show");
+          save();
+        });
+        if (state.quizLaunched) quizFeedback.classList.add("show");
+        document
+          .getElementById("buildSummary")
+          .addEventListener("click", () => {
+            const lines = [
+              `שם הפרויקט: ${state.project || "טרם נבחר"}`,
+              `קהל ומטרה: ${value("projectAudience") || "טרם הוגדרו"}`,
+              `כלי: ${value("buildTool") || "טרם נבחר"} · עבודה: ${value("teamMode") || "טרם נבחרה"}`,
+              `נושאי סייבר: ${state.finalTopics.join(", ") || "טרם נבחרו"}`,
+              `זרימת מסכים:\n${value("screenFlow") || "טרם תוכננה"}`,
+              `לוגיקת הסייבר:\n${value("cyberLogic") || "טרם נוסחה"}`,
+              `בדיקת הצלחה:\n${value("testPlan") || "טרם נוסחה"}`,
+            ];
+            planSummary.textContent = lines.join("\n\n");
+            planSummary.focus?.();
+            save();
+          });
+        prevBtn.addEventListener("click", () => show(index - 1));
+        nextBtn.addEventListener("click", () =>
+          show(index === steps.length - 1 ? 0 : index + 1),
+        );
+        resetBtn.addEventListener("click", () => {
+          if (confirm("לאפס את כל העבודה במפגש 8?")) {
+            localStorage.removeItem(KEY);
+            location.reload();
+          }
+        });
+        const hash = Number(location.hash.replace("#step-", "")) - 1;
+        show(
+          Number.isInteger(hash) && hash >= 0 && hash < steps.length ? hash : 0,
+        );
+      })();
+    </script>
+    <script src="/js/feedback-widget.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מערך מדריך · Python בסיסי · מפגש 7</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/platform-home-link.css">
+  <style>
+    :root{--ink:#111827;--muted:#526070;--line:#dbe4ef;--card:#fff;--orange:#ea580c;--amber:#facc15;--blue:#2563eb;--green:#16a34a;--dark:#111827}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Rubik,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0,rgba(250,204,21,.24),transparent 28rem),radial-gradient(circle at 88% 12%,rgba(234,88,12,.18),transparent 24rem),linear-gradient(180deg,#fffdf5,#fff7ed 56%,#f8fafc);line-height:1.65}.shell{width:min(1260px,calc(100% - 28px));margin:0 auto;padding:18px 0 42px}.topbar{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:14px 16px;box-shadow:0 18px 50px rgba(15,23,42,.08);position:sticky;top:10px;z-index:10;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center;font-size:1.8rem;font-weight:900;box-shadow:0 14px 34px rgba(234,88,12,.2)}h1{margin:0;font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.15}.brand p{margin:3px 0 0;color:var(--muted);font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,var(--orange),var(--amber));color:#111827;text-decoration:none;border:0;font-family:inherit;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(234,88,12,.14)}.btn.secondary{background:#fff;color:var(--dark);border:1px solid var(--line);box-shadow:none}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}.hero-card{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#facc15);color:#fff;border-radius:30px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}.hero-card:after{content:"";position:absolute;left:-70px;bottom:-80px;width:260px;height:260px;border-radius:60px;background:rgba(255,255,255,.16);transform:rotate(18deg)}.kicker{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 11px;color:#fff7ed;font-weight:900;margin-bottom:10px}.hero h2{font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:0 0 12px}.hero p{margin:0;color:#fff7ed;font-weight:800;font-size:1.08rem}.stat-grid{display:grid;gap:10px}.stat,.panel,.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 16px 42px rgba(15,23,42,.07)}.stat b{display:block;color:var(--orange);font-size:1.35rem}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;margin-top:16px}.sidebar{position:sticky;top:104px;align-self:start}.toc{display:grid;gap:8px}.toc a{text-decoration:none;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:10px 12px;font-weight:900;color:#9a3412}.section{margin-bottom:14px}.section h2{margin:0 0 8px;font-size:clamp(1.55rem,3vw,2.35rem)}.lead{color:var(--muted);font-weight:800;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card h3{margin:0 0 8px;color:#c2410c}.card h4{margin:14px 0 4px;color:#9a3412}.card p,.card li{color:#475569;font-weight:750}.card ul,.card ol{margin:0;padding-inline-start:22px}.code{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;border-radius:22px;padding:16px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.6;overflow:auto}.callout{border-right:6px solid var(--orange);background:#fff7ed;border-radius:20px;padding:14px 16px;font-weight:900;color:#9a3412;margin-top:12px}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.time{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:12px}.time b{display:block;color:var(--orange);font-size:1.1rem}.tag{display:inline-flex;border-radius:999px;padding:4px 9px;background:#ffedd5;color:#9a3412;font-weight:900;font-size:.88rem;margin:0 0 8px 6px}details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px}summary{cursor:pointer;font-weight:900;color:#9a3412}details[open] summary{margin-bottom:10px}.footer-note{text-align:center;color:#64748b;font-weight:900;margin-top:18px}@media(max-width:980px){.topbar,.hero,.layout{grid-template-columns:1fr}.sidebar{position:static}.grid,.grid3,.timeline{grid-template-columns:1fr}.actions .btn{width:100%}}@media print{.topbar,.sidebar,.platform-home-link,.footer-note{display:none!important}body{background:#fff}.layout{display:block}.panel,.card,.stat{box-shadow:none}details{break-inside:avoid}details>*{display:block!important}summary{display:none}}
+  </style>
+</head>
+<body>
+  <a class="platform-home-link" href="ort-courses.html" aria-label="חזרה לקורסי אורט"><span class="platform-home-icon" aria-hidden="true">🏠</span><span class="platform-home-text">קורסי אורט</span></a>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><div class="brand-mark">🐍</div><div><h1>מערך מדריך · Python בסיסי · מפגש 7</h1><p>חזרה משולבת והכנה לפרויקט הסיום</p></div></div><div class="actions"><a class="btn secondary" href="ort-courses.html">עמוד אורט</a><a class="btn secondary" href="ort-python-lesson-7.html">לומדת תלמיד</a><a class="btn secondary" href="ort-python-slides-7.html">מצגת מדריך</a><button class="btn" onclick="window.print()">הדפסה / PDF</button></div></header>
+    <section class="hero"><div class="hero-card"><span class="kicker">מערך מלא · 75 דקות · מפגש 7</span><h2>מחלקים, מחברים, בונים</h2><p>חזרה פעילה על אבני הבניין של Python באמצעות ארבע תוכניות ברמת קושי עולה.</p></div><div class="stat-grid"><div class="stat"><b>מטרת־על</b>התלמידים יחברו בין נושאים שנלמדו, במקום לתרגל כל נושא בנפרד.</div><div class="stat"><b>תוצר מרכזי</b>מנהל משימות בסיסי שישמש נקודת פתיחה אפשרית למפגש 8.</div><div class="stat"><b>כלי עבודה</b>PyCharm או סביבת Python זמינה · מחשב לכל תלמיד/זוג.</div></div></section>
+    <main class="layout"><aside class="panel sidebar"><h3>ניווט במערך</h3><nav class="toc"><a href="#overview">מטרות והכנה</a><a href="#timeline">חלוקת זמן</a><a href="#review">הסבר הנושאים</a><a href="#exercise-1">תרגיל 1</a><a href="#exercise-2">תרגיל 2</a><a href="#exercise-3">תרגיל 3</a><a href="#exercise-4">תרגיל 4</a><a href="#assessment">הערכה והתאמות</a><a href="#transition">מעבר למפגש 8</a></nav></aside><section class="panel">
+      <article class="section" id="overview"><h2>מטרות, תוצרים והכנה</h2><div class="grid"><div class="card"><h3>מטרות למידה</h3><ul><li>להסביר מה תפקידם של קלט, משתנה, תנאי, לולאה, רשימה ופונקציה.</li><li>לבחור את מבנה הקוד המתאים לבעיה נתונה.</li><li>לחבר כמה נושאים בתוכנית אחת ולבדוק מקרי קצה.</li><li>לזהות תקלה בעזרת קריאת הקוד והתוצאה, ולתקן שינוי אחד בכל פעם.</li></ul></div><div class="card"><h3>תוצרי המפגש</h3><ul><li>שלושה תרגילי חזרה קצרים שנבדקו.</li><li>גרסת MVP של מנהל משימות.</li><li>שיפור אחד מתוכנן למפגש 8.</li><li>הסבר בעל פה של חיבור בין שתי אבני בניין.</li></ul></div><div class="card"><h3>הכנה מראש למדריך</h3><ul><li>לפתוח את המצגת ואת לומדת מפגש 7.</li><li>לוודא שסביבת Python מריצה קובץ חדש.</li><li>להכין את פתרונות ארבעת התרגילים בטאבים נפרדים.</li><li>לכתוב על הלוח: קלט → עיבוד → החלטה/חזרה → פלט.</li></ul></div><div class="card"><h3>עקרון הנחיה</h3><p>לא להרצות מחדש את כל הקורס. בכל שלב מבקשים ניבוי, מריצים, קוראים תוצאה, ורק אז נותנים שם למושג. עזרה ניתנת כרמז ממוקד ולא כפתרון מלא.</p></div></div><div class="callout">קריטריון הצלחה: התלמיד אינו רק משלים קוד — הוא מסוגל להסביר למה נבחרו תנאי, לולאה או פונקציה במקום חלופה אחרת.</div></article>
+      <article class="section" id="timeline"><h2>חלוקת זמן · 75 דקות</h2><div class="timeline"><div class="time"><b>0–5</b>פתיחה, מטרות וכלל “מנבאים לפני שמריצים”.</div><div class="time"><b>5–25</b>חזרה מסודרת: שישה נושאים, הסבר קצר ודוגמה לכל נושא.</div><div class="time"><b>25–33</b>תרגיל 1 · כרטיס כניסה חכם.</div><div class="time"><b>33–43</b>תרגיל 2 · מנתח ציונים.</div><div class="time"><b>43–55</b>תרגיל 3 · מחשבון עם פונקציות.</div><div class="time"><b>55–70</b>תרגיל 4 · מנהל משימות קטן.</div><div class="time"><b>70–75</b>כרטיס יציאה ושמירת הקובץ.</div></div><div class="callout"><strong>הדגמה חיה על מסך המדריך:</strong> בחלק החזרה התלמידים מנבאים בעל־פה ואינם מקלידים את שש הדוגמאות. אם הכיתה זקוקה ליותר זמן, מוותרים רק על אתגרי ההרחבה — לא על תרגיל 4, שהוא הגשר למפגש 8.</div></article>
+      <article class="section" id="review"><h2>חזרה על נושאי מפגשים 1–6</h2><p class="lead">עוברים לפי הסדר על כל נושא: הסבר קצר, דוגמה עצמאית ושאלת בדיקה. רק לאחר השלמת החזרה עוברים לארבעת תרגילי הסיכום המשולבים.</p><div class="grid"><div class="card"><h3>1. קלט, פלט ומשתנים</h3><p><code>input</code> מקבל מידע מהמשתמש ומחזיר טקסט, משתנה שומר ערך, ו־<code>print</code> מציג פלט.</p><pre class="code"><code>name = input("מה השם שלך? ")
+print("שלום", name)</code></pre><h4>שאלת בדיקה</h4><p>איזה ערך נשמר במשתנה <code>name</code>?</p></div><div class="card"><h3>2. חישובים וסוגי נתונים</h3><p>מספר שלם נשמר כ־<code>int</code> ומספר עשרוני כ־<code>float</code>. כדי לחשב עם קלט, ממירים אותו לפני השימוש באופרטורים.</p><pre class="code"><code>price = float(input("מחיר: "))
+total = price * 2
+print(total)</code></pre><h4>שאלת בדיקה</h4><p>מה יקרה אם נסיר את <code>float</code>?</p><p><strong>דגש למדריך:</strong> בקלט <code>10</code>, הביטוי <code>"10" * 2</code> מחזיר <code>"1010"</code> ולא שגיאה, כי כפל מחרוזת במספר שלם משכפל אותה.</p></div><div class="card"><h3>3. תנאים ובוליאנים</h3><p><code>if / elif / else</code> בוחרים מסלול לפי ביטוי שערכו <code>True</code> או <code>False</code>.</p><pre class="code"><code>score = 72
+if score >= 60:
+    print("עבר")
+else:
+    print("דורש שיפור")</code></pre><h4>טעות נפוצה</h4><p>שימוש ב־<code>=</code> במקום <code>==</code>, או הזחה לא עקבית.</p></div><div class="card"><h3>4. לולאות</h3><p><code>for</code> מתאימה למספר חזרות ידוע או למעבר על רצף; <code>while</code> ממשיכה כל עוד תנאי מתקיים.</p><pre class="code"><code>for number in range(1, 4):
+    print(number)
+
+count = 1
+while count &lt;= 3:
+    print(count)
+    count += 1</code></pre><h4>שאלת בדיקה</h4><p>אילו מספרים יודפסו בכל דוגמה, ומה גורם לכל לולאה להסתיים?</p></div><div class="card"><h3>5. רשימות</h3><p>רשימה שומרת כמה ערכים לפי סדר. אפשר להוסיף בעזרת <code>append</code> ולעבור על האיברים בלולאה.</p><pre class="code"><code>tasks = ["ללמוד", "לתרגל"]
+tasks.append("לבדוק")
+print(tasks[0])</code></pre><h4>שאלת בדיקה</h4><p>איזה איבר נמצא באינדקס 0 וכמה איברים יש לאחר ההוספה?</p></div><div class="card"><h3>6. פונקציות</h3><p>פונקציה נותנת שם לפעולה. פרמטרים מכניסים מידע ו־<code>return</code> מחזיר תוצאה להמשך הקוד.</p><pre class="code"><code>def double(number):
+    return number * 2
+
+result = double(6)
+print(result)</code></pre><h4>טעות נפוצה</h4><p>להגדיר פונקציה אך לא לקרוא לה, או להשתמש ב־<code>print</code> כשנדרש ערך להמשך חישוב.</p></div></div><div class="callout"><strong>נקודת מעבר:</strong> לאחר שששת הנושאים הוסברו והודגמו, מתחילים את ארבעת תרגילי הסיכום. מעכשיו כל תרגיל משלב כמה נושאים יחד.</div></article>
+      <article class="section" id="exercise-1"><span class="tag">8 דקות</span><span class="tag">רמת פתיחה</span><h2>תרגיל 1 · כרטיס כניסה חכם</h2><div class="card"><h3>מטרת התרגיל</h3><p>לחבר קלט, המרה מספרית, חישוב ותנאי — ולמנוע תוצאה שלילית בגיל 18 ומעלה.</p><h4>מהלך הנחיה</h4><ol><li>לבקש מהתלמידים לנבא מה מחזיר <code>input</code>.</li><li>להדגים רק את שתי שורות הקלט.</li><li>התלמידים משלימים תנאי וחישוב ובודקים גיל 14 וגיל 18.</li><li>לעצור לשיתוף של פתרון אחד ולהדגיש את מקרה הקצה.</li></ol><h4>קריטריוני הצלחה</h4><ul><li>הגיל מומר ל־<code>int</code>.</li><li>החישוב מתבצע רק למי שמתחת ל־18.</li><li>בשני מסלולי התנאי מופיעה הודעה ברורה.</li></ul><details><summary>פתרון מלא והסבר</summary><pre class="code"><code>name = input("מה השם שלך? ")
+age = int(input("בן/בת כמה את/ה? "))
+
+print("שלום", name)
+if age < 18:
+    years_left = 18 - age
+    print("נשארו", years_left, "שנים עד גיל 18")
+else:
+    print("כבר הגעת לגיל 18")</code></pre><p>התנאי מגן על החישוב מפני מספר שלילי. המשתנה <code>years_left</code> נוצר רק במסלול שבו הוא נחוץ.</p></details><details><summary>רמזים וטעויות נפוצות</summary><ul><li>אם מתקבלת שגיאת חיבור טקסט ומספר — לבדוק את <code>int</code>.</li><li>אם גיל 18 מציג 0 שנים — לבדוק אם נכתב <code>&lt;=</code> במקום <code>&lt;</code>.</li><li>לתלמידים מהירים: להוסיף בדיקה לגיל קטן מ־0.</li></ul></details></div></article>
+      <article class="section" id="exercise-2"><span class="tag">10 דקות</span><span class="tag">רמת ביניים</span><h2>תרגיל 2 · מנתח ציונים</h2><div class="card"><h3>מטרת התרגיל</h3><p>לתרגל מעבר על רשימה, צבירת סכום וספירה מותנית. זהו חיבור בין מפגשי רשימות, לולאות ותנאים.</p><h4>מהלך הנחיה</h4><ol><li>לשאול כמה פעמים הלולאה תרוץ ומה יהיה ערך <code>grade</code> בכל סיבוב.</li><li>להדגים את עדכון <code>total</code> בלבד.</li><li>התלמידים משלימים את התנאי, המונה והממוצע.</li><li>בודקים ידנית: 330 נקודות, 3 עוברים, ממוצע 66.</li></ol><h4>קריטריוני הצלחה</h4><ul><li>הסכום והמונה מאותחלים לפני הלולאה.</li><li>המונה גדל רק לציון 60 ומעלה.</li><li>הממוצע מחושב אחרי הלולאה.</li></ul><details><summary>פתרון מלא והסבר</summary><pre class="code"><code>grades = [72, 55, 91, 64, 48]
+total = 0
+passed = 0
+
+for grade in grades:
+    total += grade
+    if grade >= 60:
+        passed += 1
+        print(grade, "- עבר")
+    else:
+        print(grade, "- דורש שיפור")
+
+average = total / len(grades)
+print("סכום:", total)
+print("מספר עוברים:", passed)
+print("ממוצע:", average)</code></pre><p><code>total</code> הוא צובר ו־<code>passed</code> הוא מונה. שניהם מתעדכנים בתוך הלולאה, אבל לפי כללים שונים.</p></details><details><summary>רמזים, התאמה ואתגר</summary><ul><li>אם הממוצע מודפס חמש פעמים — להזיז את החישוב מחוץ ללולאה.</li><li>לתמיכה: לסמן על הלוח טבלת מעקב עם העמודות grade, total, passed.</li><li>אתגר: לשמור <code>highest</code> ולעדכן אותו כשנמצא ציון גדול יותר.</li></ul></details></div></article>
+      <article class="section" id="exercise-3"><span class="tag">12 דקות</span><span class="tag">רמה מתקדמת</span><h2>תרגיל 3 · מחשבון עם פונקציות</h2><div class="card"><h3>מטרת התרגיל</h3><p>להפריד בין קבלת הקלט לבין לוגיקת החישוב, ולהבין מדוע פונקציה שמחזירה ערך נוחה לבדיקה ולשימוש חוזר.</p><h4>מהלך הנחיה</h4><ol><li>להציג את חתימת הפונקציה ולשאול מהם שלושת הפרמטרים.</li><li>לכתוב יחד את מסלול החיבור בלבד.</li><li>התלמידים משלימים חיסור, כפל וקלט לא מוכר.</li><li>כל זוג מחליף עם זוג אחר שלושה מקרי בדיקה.</li></ol><h4>קריטריוני הצלחה</h4><ul><li>כל מסלול מחזיר ערך בעזרת <code>return</code>.</li><li>הפונקציה אינה קוראת <code>input</code> בעצמה.</li><li>פעולה לא מוכרת מקבלת הודעה ולא גורמת לקריסה.</li></ul><details><summary>פתרון מלא והסבר</summary><pre class="code"><code>def calculate(num1, num2, operation):
+    if operation == "+":
+        return num1 + num2
+    elif operation == "-":
+        return num1 - num2
+    elif operation == "*":
+        return num1 * num2
+    else:
+        return "פעולה לא מוכרת"
+
+first = int(input("מספר ראשון: "))
+second = int(input("מספר שני: "))
+op = input("פעולה (+, -, *): ")
+print(calculate(first, second, op))</code></pre><p>הפונקציה מקבלת את כל המידע דרך פרמטרים ולכן אפשר לבדוק אותה גם בלי קלט מהמשתמש.</p></details><details><summary>רמזים, התאמה ואתגר</summary><ul><li>אם תמיד מתקבלת פעולה לא מוכרת — לבדוק מרכאות והשוואה עם <code>==</code>.</li><li>לתמיכה: לתת שלד עם שלושת התנאים ללא ביטויים.</li><li>אתגר: להוסיף חילוק ולמנוע חילוק באפס.</li></ul></details></div></article>
+      <article class="section" id="exercise-4"><span class="tag">15 דקות</span><span class="tag">אתגר מסכם</span><h2>תרגיל 4 · מנהל משימות קטן</h2><div class="card"><h3>מטרת התרגיל</h3><p>לבנות MVP שמחבר רשימה, פונקציה, לולאת תפריט ותנאים. הקוד נשמר ומשמש בסיס אפשרי לפרויקט במפגש 8.</p><h4>מהלך הנחיה</h4><ol><li>להגדיר יחד MVP: הוספה, הצגה, יציאה — בלי מחיקה ובלי עיצוב נוסף.</li><li>לצייר על הלוח את זרימת התפריט: הצגה → בחירה → פעולה → חזרה.</li><li>התלמידים משלימים בזוגות, כאשר אחד כותב ואחד בודק את הזרימה.</li><li>בדיקת עמיתים: משימה אחת, שתי משימות, רשימה ריקה וקלט 9.</li></ol><h4>קריטריוני הצלחה</h4><ul><li>המשימות נשמרות ברשימה אחת מחוץ ללולאה.</li><li>התפריט חוזר עד בחירה 3.</li><li>בחירה 2 עוברת על הרשימה ומטפלת ברשימה ריקה.</li><li>קלט לא מוכר מחזיר לתפריט עם הסבר.</li></ul><details><summary>פתרון מלא והסבר</summary><pre class="code"><code>tasks = []
+
+def show_menu():
+    print("\n1. הוספת משימה")
+    print("2. הצגת משימות")
+    print("3. יציאה")
+
+running = True
+while running:
+    show_menu()
+    choice = input("בחירה: ")
+
+    if choice == "1":
+        task = input("כתבו משימה: ")
+        tasks.append(task)
+        print("המשימה נוספה")
+    elif choice == "2":
+        if len(tasks) == 0:
+            print("עדיין אין משימות")
+        else:
+            for task in tasks:
+                print("-", task)
+    elif choice == "3":
+        running = False
+        print("להתראות")
+    else:
+        print("יש לבחור 1, 2 או 3")</code></pre><p>לולאת <code>while</code> מנהלת את חיי התוכנית; התנאים בוחרים פעולה; הרשימה שומרת מצב בין סיבובים; הפונקציה מונעת שכפול של הדפסת התפריט.</p><p><strong>התאמה ל־15 דקות:</strong> נותנים לתלמידים להעתיק את שלד הקוד מהלומדה או מהצ׳אט ולהשלים את הלוגיקה; אין לבקש מהם להקליד את <code>show_menu()</code> מאפס.</p></details><details><summary>רמזים, התאמה ואתגר</summary><ul><li>אם המשימות נעלמות — לבדוק שהרשימה לא נוצרת מחדש בתוך הלולאה.</li><li>אם אי אפשר לצאת — לבדוק שהבחירה מושווית למחרוזת <code>"3"</code>.</li><li>לתמיכה: לאפשר להתחיל רק מהוספה והצגה, ואז להוסיף יציאה.</li><li>אתגר למפגש 8: מספור, מחיקה לפי מספר, סימון הושלם או פונקציה להצגת הרשימה.</li></ul></details></div></article>
+      <article class="section" id="assessment"><h2>הערכה, דיבאג והתאמות</h2><div class="grid"><div class="card"><h3>בדיקה מעצבת במהלך העבודה</h3><ul><li>התלמיד מנבא לפני הרצה.</li><li>הוא מסביר איזה מבנה קוד בחר ולמה.</li><li>הוא בודק לפחות מקרה רגיל ומקרה קצה.</li><li>בעת באג הוא קורא את השורה, משנה דבר אחד ומריץ שוב.</li></ul></div><div class="card"><h3>שאלות הנחיה במקום פתרון</h3><ul><li>איזה סוג ערך מחזיר <code>input</code>?</li><li>איזה משתנה צריך להשתנות בכל סיבוב?</li><li>האם השורה צריכה להיות בתוך הלולאה או אחריה?</li><li>מה יגרום ל־<code>while</code> להסתיים?</li><li>האם צריך <code>print</code> או <code>return</code>?</li></ul></div><div class="card"><h3>תמיכה לתלמידים מתקשים</h3><ul><li>עבודה בזוגות עם תפקידי כותב/בודק מתחלפים.</li><li>טבלת מעקב ידנית ללולאות.</li><li>שלד קוד עם תנאים ריקים.</li><li>התמקדות בקריטריוני הליבה ללא אתגרי ההרחבה.</li></ul></div><div class="card"><h3>העמקה לתלמידים מהירים</h3><ul><li>הוספת אימות לקלט לא תקין.</li><li>פיצול הקוד לפונקציות קטנות נוספות.</li><li>הוספת מספור או מחיקה למנהל המשימות.</li><li>הסבר כתוב של בחירת המבנה.</li></ul></div></div></article>
+      <article class="section" id="transition"><h2>סיכום ומעבר למפגש 8</h2><div class="grid"><div class="card"><h3>כרטיס יציאה · 5 דקות</h3><ol><li>בחרו חיבור אחד: רשימה + לולאה, פונקציה + תנאי, או קלט + המרה.</li><li>הסבירו במשפט כיצד שני החלקים עובדים יחד.</li><li>כתבו שיפור אחד שתרצו להוסיף למנהל המשימות.</li></ol></div><div class="card"><h3>חבילת מעבר למפגש 8</h3><ul><li>קובץ Python של תרגיל 4 בשם ברור.</li><li>שלוש פעולות הליבה עובדות: הוספה, הצגה ויציאה.</li><li>מקרה קצה אחד נבדק.</li><li>שיפור אחד מוגדר ולא גדול מדי.</li></ul></div></div><div class="callout">במפגש 8 מתחילים מהקובץ שנשמר: בוחרים שיפור אחד, מיישמים, בודקים עם חבר/ה ומכינים דמו קצר. אין צורך להתחיל פרויקט חדש אם תרגיל 4 מתאים לתלמיד.</div></article>
+    </section></main>
+    <div class="footer-note">מערך מדריך · מפגש 7 · ניתן להדפסה או שמירה כ־PDF.</div>
+  </div>
+</body>
+</html>

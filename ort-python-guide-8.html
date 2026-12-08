@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מערך מדריך · Python בסיסי · מפגש 8</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/platform-home-link.css">
+  <style>
+    :root{--ink:#111827;--muted:#526070;--line:#dbe4ef;--card:#fff;--orange:#ea580c;--amber:#facc15;--green:#16a34a;--dark:#111827}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Rubik,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0,rgba(250,204,21,.24),transparent 28rem),radial-gradient(circle at 88% 12%,rgba(234,88,12,.18),transparent 24rem),linear-gradient(180deg,#fffdf5,#fff7ed 56%,#f8fafc);line-height:1.65}.shell{width:min(1260px,calc(100% - 28px));margin:0 auto;padding:18px 0 42px}.topbar{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:14px 16px;box-shadow:0 18px 50px rgba(15,23,42,.08);position:sticky;top:10px;z-index:10;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center;font-size:1.8rem;font-weight:900;box-shadow:0 14px 34px rgba(234,88,12,.2)}h1{margin:0;font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.15}.brand p{margin:3px 0 0;color:var(--muted);font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,var(--orange),var(--amber));color:#111827;text-decoration:none;border:0;font-family:inherit;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(234,88,12,.14)}.btn.secondary{background:#fff;color:var(--dark);border:1px solid var(--line);box-shadow:none}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}.hero-card{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#facc15);color:#fff;border-radius:30px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}.hero-card:after{content:"";position:absolute;left:-70px;bottom:-80px;width:260px;height:260px;border-radius:60px;background:rgba(255,255,255,.16);transform:rotate(18deg)}.kicker{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 11px;color:#fff7ed;font-weight:900;margin-bottom:10px}.hero h2{font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:0 0 12px}.hero p{margin:0;color:#fff7ed;font-weight:800;font-size:1.08rem}.stat-grid{display:grid;gap:10px}.stat,.panel,.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 16px 42px rgba(15,23,42,.07)}.stat b{display:block;color:var(--orange);font-size:1.35rem}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;margin-top:16px}.sidebar{position:sticky;top:104px;align-self:start}.toc{display:grid;gap:8px}.toc a{text-decoration:none;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:10px 12px;font-weight:900;color:#9a3412}.section{margin-bottom:18px}.section h2{margin:0 0 8px;font-size:clamp(1.55rem,3vw,2.35rem)}.lead{color:var(--muted);font-weight:800;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card h3{margin:0 0 8px;color:#c2410c}.card p,.card li{color:#475569;font-weight:750}.card ul,.card ol{margin:0;padding-inline-start:22px}.code{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;border-radius:22px;padding:16px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.58;overflow:auto}.callout{border-right:6px solid var(--orange);background:#fff7ed;border-radius:20px;padding:14px 16px;font-weight:900;color:#9a3412}.callout.success{border-color:var(--green);background:#f0fdf4;color:#166534}.time{display:inline-flex;border-radius:999px;background:#ffedd5;color:#9a3412;padding:4px 9px;font-weight:900}.footer-note{text-align:center;color:#64748b;font-weight:900;margin-top:18px}details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}summary{cursor:pointer;font-weight:900;color:#9a3412}@media(max-width:980px){.topbar,.hero,.layout{grid-template-columns:1fr}.sidebar{position:static}.grid,.grid3{grid-template-columns:1fr}.actions .btn{width:100%}}@media print{.topbar,.sidebar,.platform-home-link,.footer-note{display:none!important}body{background:#fff}.layout{display:block}.panel,.card{box-shadow:none}details{break-inside:avoid}details>*{display:block!important}}
+  </style>
+</head>
+<body>
+  <a class="platform-home-link" href="ort-courses.html" aria-label="חזרה לקורסי אורט"><span class="platform-home-icon" aria-hidden="true">🏠</span><span class="platform-home-text">קורסי אורט</span></a>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><div class="brand-mark">🐍</div><div><h1>מערך מדריך · Python בסיסי · מפגש 8</h1><p>פרויקט סיום: שיפור מנהל המשימות, בדיקות ודמו</p></div></div><div class="actions"><a class="btn secondary" href="ort-python-lesson-8.html">לומדת תלמיד</a><a class="btn secondary" href="ort-python-slides-8.html">מצגת מדריך</a><button class="btn" onclick="window.print()">הדפסה / PDF</button></div></header>
+    <section class="hero"><div class="hero-card"><span class="kicker">75 דקות · מפגש מסכם · PyCharm</span><h2>שיפור אחד שעובד</h2><p>התלמידים ממשיכים מה־MVP של מפגש 7, מוסיפים יכולת אחת, בודקים ומציגים.</p></div><div class="stat-grid"><div class="stat"><b>תוצר יציאה</b>מנהל משימות משופר + טבלת בדיקות + דמו של 60–90 שניות.</div><div class="stat"><b>עקרון מוביל</b>לא מנסים לבנות הכול: שיפור אחד גמור ומוסבר עדיף על שלושה חצאי שיפורים.</div><div class="stat"><b>פתרון גיבוי</b>שלד בסיסי בלומדה ופתרון מלא למדריך בעמוד זה.</div></div></section>
+    <main class="layout"><aside class="panel sidebar"><h3>ניווט מהיר</h3><nav class="toc"><a href="#goals">מטרות והכנה</a><a href="#timing">חלוקת 75 דקות</a><a href="#launch">פתיחה והדגמה</a><a href="#work">עבודה עצמאית</a><a href="#solution">פתרון לדוגמה</a><a href="#explanation">הסבר הקוד</a><a href="#tests">בדיקות</a><a href="#assessment">הערכה והתאמות</a><a href="#closing">הצגה וסיכום</a></nav></aside><section class="panel">
+      <article class="section" id="goals"><h2>מטרות, תוצר והכנה</h2><div class="grid"><div class="card"><h3>בסיום המפגש התלמידים יוכלו</h3><ul><li>לחבר שיפור לקוד קיים בלי לשבור פעולות ליבה.</li><li>להשתמש ברשימה, לולאה, תנאים ופונקציות באותה תוכנית.</li><li>לבדוק מקרה רגיל, מקרה קצה וקלט לא תקין.</li><li>להציג החלטת תכנון ולהסביר חלק אחד בקוד.</li></ul></div><div class="card"><h3>הכנה מראש למדריך</h3><ul><li>לפתוח את הלומדה, המצגת והפתרון שבעמוד זה.</li><li>להכין קובץ שלד למי שלא שמר את מפגש 7.</li><li>להריץ את הפתרון פעם אחת ב־PyCharm.</li><li>להחליט אם עובדים ביחידים או בזוגות.</li></ul></div><div class="card"><h3>קריטריוני הצלחה</h3><ul><li>הוספה, הצגה ויציאה עדיין פועלות.</li><li>לפחות שיפור אחד עובד.</li><li>יש טיפול ברור בקלט לא תקין.</li><li>התלמיד מציג בדיקה אחת ומסביר החלטה אחת.</li></ul></div><div class="card"><h3>גבולות המשימה</h3><p>פתרון המדריך כולל מספור, סימון ומחיקה כדי לספק תמונת יעד. התלמידים אינם נדרשים לממש את כולן. שיפור אחד שנבדק הוא תוצר מלא.</p></div></div></article>
+      <article class="section" id="timing"><h2>חלוקת זמן · 75 דקות</h2><div class="grid3"><div class="card"><span class="time">0–5</span><h3>פתיחה ומטרה</h3><p>מציגים את עקרון “שיפור אחד שעובד” ואת תוצר היציאה.</p></div><div class="card"><span class="time">5–15</span><h3>הרצת הבסיס</h3><p>פותחים את מפגש 7, מתקנים רק תקלות חוסמות ומריצים בדיקת בסיס.</p></div><div class="card"><span class="time">15–25</span><h3>הדגמת שיפור</h3><p>המדריך מדגים מספור בלבד: מנבאים, משנים, מריצים ובודקים.</p></div><div class="card"><span class="time">25–50</span><h3>מימוש אישי/זוגי</h3><p>כל תלמיד או זוג בוחר שיפור אחד ומממש אותו.</p></div><div class="card"><span class="time">50–60</span><h3>בדיקות עמיתים</h3><p>חבר/ה מריצים שלושה מקרי בדיקה; המפתח מתקן באג אחד אם נמצא.</p></div><div class="card"><span class="time">60–72</span><h3>דמו קצר</h3><p>4–6 הצגות קצרות או הצגות בזוגות במקביל, לפי גודל הכיתה.</p></div><div class="card"><span class="time">72–75</span><h3>כרטיס יציאה</h3><p>מושג שעזר, בדיקה שבוצעה ושיפור עתידי אחד.</p></div></div><div class="callout">אם תיקון קוד הבסיס נמשך יותר מ־5 דקות, מעבירים את התלמיד לשלד הגיבוי. מטרת המפגש היא אינטגרציה ובדיקות — לא שחזור ממושך של מפגש 7.</div></article>
+      <article class="section" id="launch"><h2>פתיחה והדגמה למדריך</h2><div class="grid"><div class="card"><h3>שאלת פתיחה</h3><p>“מה עדיף להציג בסוף: תוכנה עם חמש אפשרויות שחלקן לא עובדות, או תוכנה עם אפשרות חדשה אחת שעובדת היטב?”</p><p>אוספים 2–3 תשובות ומנסחים את היעד: <strong>שיפור אחד, שלוש בדיקות, הסבר אחד.</strong></p></div><div class="card"><h3>הדגמה חיה · ללא העתקה</h3><ol><li>מריצים את גרסת מפגש 7.</li><li>שואלים כיצד נציג מספר לפני כל משימה.</li><li>מחליפים את לולאת ההצגה בלולאה לפי אינדקס.</li><li>מריצים עם שתי משימות ובודקים שהמספור מתחיל ב־1.</li><li>מריצים שוב הוספה ויציאה כדי להדגים בדיקת רגרסיה.</li></ol></div></div><pre class="code"><code>for index in range(len(tasks)):
+    print(str(index + 1) + ".", tasks[index])</code></pre><div class="callout"><strong>שאלות מנחות:</strong> מדוע מוסיפים 1 לאינדקס? מה יקרה ברשימה ריקה? איזו פעולה ישנה עלולה להישבר בעקבות השינוי?</div></article>
+      <article class="section" id="work"><h2>הנחיית העבודה העצמאית</h2><div class="grid3"><div class="card"><h3>מסלול א׳ · תמיכה</h3><p>מספור משימות ופונקציה נפרדת להצגת הרשימה. מתאים למי שזקוק להצלחה מהירה.</p></div><div class="card"><h3>מסלול ב׳ · ליבה</h3><p>סימון משימה שהושלמה לפי מספר, כולל בדיקת טווח וקלט שאינו מספר.</p></div><div class="card"><h3>מסלול ג׳ · אתגר</h3><p>מחיקת משימה לפי מספר, הודעת אישור ובדיקה שהפריטים שנותרו ממוספרים מחדש.</p></div></div><div class="card"><h3>סבב הנחיה מומלץ</h3><ol><li>בקשו מהתלמיד להסביר מה אמור לקרות לפני שמסתכלים בקוד.</li><li>בדקו שהשיפור מופיע בתפריט ושיש תנאי שמפעיל אותו.</li><li>שאלו איזה קלט עלול להכשיל את התוכנית.</li><li>בקשו לשנות דבר אחד בלבד בכל ניסיון דיבאג.</li><li>לאחר הצלחה, דרשו בדיקת רגרסיה של פעולות הליבה.</li></ol></div></article>
+      <article class="section" id="solution"><h2>פתרון מלא לדוגמה · מנהל משימות</h2><p class="lead">הפתרון נועד למדריך, להדגמה נקודתית ולבדיקת עבודות. אין להציג אותו במלואו לפני שהתלמידים ניסו לתכנן ולממש שיפור אחד.</p><pre class="code"><code>tasks = []
+
+
+def show_menu():
+    print("\n--- מנהל המשימות ---")
+    print("1. הוספת משימה")
+    print("2. הצגת משימות")
+    print("3. סימון משימה שהושלמה")
+    print("4. מחיקת משימה")
+    print("5. יציאה")
+
+
+def show_tasks():
+    if len(tasks) == 0:
+        print("אין משימות ברשימה")
+        return False
+
+    print("\nהמשימות שלי:")
+    for index in range(len(tasks)):
+        print(str(index + 1) + ".", tasks[index])
+    return True
+
+
+def add_task():
+    task = input("מה המשימה החדשה? ").strip()
+    if task == "":
+        print("לא ניתן להוסיף משימה ריקה")
+    else:
+        tasks.append(task)
+        print("המשימה נוספה בהצלחה")
+
+
+def read_task_index(message):
+    if not show_tasks():
+        return -1
+
+    number_text = input(message)
+    if not number_text.isdigit():
+        print("יש להזין מספר בלבד")
+        return -1
+
+    index = int(number_text) - 1
+    if index &lt; 0 or index >= len(tasks):
+        print("אין משימה במספר הזה")
+        return -1
+
+    return index
+
+
+def complete_task():
+    index = read_task_index("איזו משימה הושלמה? ")
+    if index != -1:
+        if tasks[index].startswith("✓ "):
+            print("המשימה כבר מסומנת כהושלמה")
+        else:
+            tasks[index] = "✓ " + tasks[index]
+            print("כל הכבוד! המשימה סומנה כהושלמה")
+
+
+def delete_task():
+    index = read_task_index("איזו משימה למחוק? ")
+    if index != -1:
+        deleted_task = tasks.pop(index)
+        print("נמחקה המשימה:", deleted_task)
+
+
+running = True
+while running:
+    show_menu()
+    choice = input("בחירה: ")
+
+    if choice == "1":
+        add_task()
+    elif choice == "2":
+        show_tasks()
+    elif choice == "3":
+        complete_task()
+    elif choice == "4":
+        delete_task()
+    elif choice == "5":
+        running = False
+        print("להתראות")
+    else:
+        print("יש לבחור מספר בין 1 ל־5")</code></pre></article>
+      <article class="section" id="explanation"><h2>הסבר מפורט של הפתרון</h2><div class="grid"><div class="card"><h3>1. הרשימה היא מצב התוכנית</h3><p><code>tasks</code> נוצרת פעם אחת מחוץ ללולאה ולפונקציות. כך המשימות נשמרות בין בחירה לבחירה. יצירת הרשימה בתוך הלולאה הייתה מאפסת אותה בכל סיבוב.</p></div><div class="card"><h3>2. כל פונקציה אחראית לפעולה אחת</h3><p><code>show_menu</code>, <code>show_tasks</code>, <code>add_task</code>, <code>complete_task</code> ו־<code>delete_task</code> מפרידות אחריות ומונעות קוד ארוך בתוך הלולאה הראשית.</p></div><div class="card"><h3>3. מספר לתלמיד מול אינדקס בפייתון</h3><p>התלמיד רואה משימות החל מ־1, אבל אינדקסים מתחילים ב־0. לכן בהצגה משתמשים ב־<code>index + 1</code>, ובקליטת מספר משתמשים ב־<code>int(number_text) - 1</code>.</p></div><div class="card"><h3>4. אימות קלט לפני המרה</h3><p><code>isdigit()</code> מוודא שהטקסט מכיל ספרות לפני <code>int</code>. אחר כך נבדק שהאינדקס בטווח. הערך <code>-1</code> מסמן שהקלט אינו תקין ושאין לבצע שינוי ברשימה.</p></div><div class="card"><h3>5. סימון בלי מבנה נתונים חדש</h3><p>כדי להישאר בחומר הקורס, כל משימה נשמרת כמחרוזת. השלמה מוסיפה <code>✓</code> בתחילת הטקסט. <code>startswith</code> מונעת סימון כפול.</p></div><div class="card"><h3>6. מחיקה בטוחה</h3><p><code>pop(index)</code> מסירה את האיבר ומחזירה אותו, ולכן אפשר להציג למשתמש בדיוק מה נמחק. הפונקציה מופעלת רק אחרי אימות המספר.</p></div><div class="card"><h3>7. הלולאה הראשית מנהלת את הזרימה</h3><p><code>while running</code> מחזירה את המשתמש לתפריט אחרי כל פעולה. רק בחירה 5 משנה את <code>running</code> ל־<code>False</code> ומסיימת.</p></div><div class="card"><h3>8. למה זה פתרון לדוגמה ולא יעד חובה?</h3><p>הקוד מדגים שילוב מלא של נושאי הקורס, אך תלמיד יכול להצליח גם עם מספור בלבד או עם פעולה חדשה אחת שנבדקה והוסברה היטב.</p></div></div></article>
+      <article class="section" id="tests"><h2>מקרי בדיקה לפתרון</h2><div class="grid"><div class="card"><h3>בדיקות ליבה</h3><ol><li>בחירה 2 ברשימה ריקה → “אין משימות ברשימה”.</li><li>הוספת “להכין שיעורים” → המשימה מופיעה כמספר 1.</li><li>הוספת משימה ריקה → הרשימה אינה משתנה.</li><li>בחירה 9 → הודעת בחירה תקינה וחזרה לתפריט.</li><li>בחירה 5 → הודעת פרידה וסיום הלולאה.</li></ol></div><div class="card"><h3>בדיקות לשיפור</h3><ol><li>סימון משימה 1 → מופיע <code>✓</code>.</li><li>סימון אותה משימה שוב → הודעה שהיא כבר הושלמה.</li><li>קלט <code>abc</code> → אין קריסה ואין שינוי ברשימה.</li><li>מספר 8 כשיש שתי משימות → הודעת טווח.</li><li>מחיקת משימה 1 → היא נעלמת והמספור מתעדכן.</li></ol></div></div><div class="callout success"><strong>בדיקת רגרסיה:</strong> לאחר סימון או מחיקה, מוסיפים משימה חדשה, מציגים את הרשימה ויוצאים. כל פעולות הליבה חייבות להמשיך לעבוד.</div></article>
+      <article class="section" id="assessment"><h2>הערכה, טעויות נפוצות והתאמות</h2><div class="grid"><div class="card"><h3>מחוון קצר · 4 נקודות</h3><ul><li>1 — פעולות הבסיס פועלות.</li><li>1 — שיפור אחד פועל.</li><li>1 — שלוש בדיקות בוצעו ותועדו.</li><li>1 — התלמיד מסביר החלטה וחלק בקוד.</li></ul></div><div class="card"><h3>טעויות נפוצות</h3><ul><li>הרשימה נוצרת בתוך הלולאה ונמחקת בכל סיבוב.</li><li>משתמשים במספר המשתמש כאינדקס בלי להפחית 1.</li><li>ממירים ל־<code>int</code> לפני בדיקת הקלט.</li><li>מסירים איבר בזמן מעבר על הרשימה.</li><li>מוסיפים אפשרות לתפריט בלי תנאי שמטפל בה.</li></ul></div><div class="card"><h3>תמיכה לתלמידים מתקשים</h3><ul><li>לתת את שלד מפגש 7 מוכן.</li><li>להגדיר מספור בלבד כתוצר מלא.</li><li>לעבוד בזוג עם תפקידי כותב ובודק מתחלפים.</li><li>לתת שלוש בדיקות מוכנות ולבקש לחזות תוצאה.</li></ul></div><div class="card"><h3>העמקה למהירים</h3><ul><li>מניעת משימות כפולות.</li><li>אפשרות לבטל סימון הושלם.</li><li>ספירת משימות פתוחות והושלמו.</li><li>שמירה לקובץ — רק כהרחבה, לא כתנאי להשלמה.</li></ul></div></div><details><summary>שאלות הנחיה במקום מתן פתרון</summary><ul><li>איזה ערך רואה המשתמש ואיזה אינדקס צריכה פייתון?</li><li>מה יקרה אם הרשימה ריקה?</li><li>איזה קלט יגרום ל־<code>int</code> להיכשל?</li><li>האם השיפור שלך שינה פעולה שכבר עבדה?</li><li>איזו בדיקה תוכיח שהבעיה תוקנה?</li></ul></details></article>
+      <article class="section" id="closing"><h2>דמו, רפלקציה וסיום</h2><div class="grid"><div class="card"><h3>מבנה דמו · 60–90 שניות</h3><ol><li>מה התוכנית עושה?</li><li>איזה שיפור נבחר ולמה?</li><li>הדגמת קלט ותוצאה.</li><li>בדיקה או באג שתוקן.</li><li>שיפור עתידי אחד.</li></ol></div><div class="card"><h3>כרטיס יציאה</h3><ol><li>איזה מושג בפייתון עזר לך ביותר?</li><li>איזו בדיקה נתנה לך ביטחון שהקוד עובד?</li><li>איזה שיפור היית מוסיף בגרסה הבאה?</li></ol></div></div><div class="callout">לסיום הקורס, הדגישו שהצלחת הפרויקט אינה נמדדת באורך הקוד אלא ביכולת לתכנן, לבדוק, להסביר ולשפר.</div></article>
+    </section></main>
+    <div class="footer-note">מערך מדריך · מפגש 8 · ניתן להדפסה או שמירה כ־PDF.</div>
+  </div>
+</body>
+</html>
