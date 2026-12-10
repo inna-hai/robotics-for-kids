@@ -1,57 +1,536 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מצגת מדריך · מפגש 8 · הצגת הסוכן</title>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root{--text:#f8fafc;--muted:#cbd5e1;--line:rgba(255,255,255,.16);--cyan:#22d3ee;--green:#34d399;--yellow:#fbbf24;--pink:#f472b6;--purple:#a78bfa;--orange:#fb923c}*{box-sizing:border-box}body{margin:0;direction:rtl;font-family:Rubik,Arial,sans-serif;background:radial-gradient(circle at 10% 0,rgba(22,163,74,.36),transparent 34%),radial-gradient(circle at 90% 12%,rgba(14,165,233,.25),transparent 30%),linear-gradient(135deg,#020617,#07111f 55%,#111827);color:var(--text);height:100vh;overflow:hidden}.deck{position:relative;width:100vw;height:100vh;display:grid;place-items:center;padding:28px}.frame{width:min(1280px,calc(100vw - 56px));aspect-ratio:16/9;max-height:calc(100vh - 92px);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:34px;box-shadow:0 28px 90px rgba(0,0,0,.38);position:relative;overflow:hidden}.slide{position:absolute;inset:0;display:none;padding:54px 62px}.slide.active{display:flex;flex-direction:column;justify-content:center;gap:22px}.slide.center{text-align:center;align-items:center}.kicker{display:inline-flex;align-self:flex-start;border-radius:999px;padding:8px 13px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.36);color:#dcfce7;font-weight:900}.center .kicker{align-self:center}.title{font-size:clamp(2.6rem,5vw,5.25rem);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.035em}.subtitle{font-size:clamp(1.18rem,2vw,1.62rem);line-height:1.55;color:var(--muted);max-width:1000px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.18)}.card h3{margin:0 0 9px;font-size:clamp(1.3rem,2vw,1.95rem)}.card p,.card li{font-size:clamp(1rem,1.55vw,1.28rem);line-height:1.5;color:var(--muted)}.card ul,.card ol{margin:0;padding-inline-start:24px}.mission{border-right:8px solid var(--green)}.warn{border-right:8px solid var(--yellow)}.pink{border-right:8px solid var(--pink)}.purple{border-right:8px solid var(--purple)}.cyan{border-right:8px solid var(--cyan)}.prompt{background:#020617;border:1px solid rgba(96,165,250,.42);border-radius:22px;padding:18px 20px;font-size:clamp(1.05rem,1.65vw,1.42rem);line-height:1.65;color:#dbeafe;white-space:pre-wrap}.big{font-size:clamp(1.4rem,2.5vw,2.25rem);line-height:1.38;margin:0}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:10px 14px;font-weight:900;color:#e0f2fe}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.time{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:20px;padding:13px}.time b{display:block;color:var(--green);font-size:1.2rem}.footer-hint{position:absolute;right:34px;bottom:22px;color:#94a3b8;font-weight:800}.counter{position:absolute;left:34px;bottom:22px;color:#e0f2fe;font-weight:900}.progress{position:absolute;inset:auto 0 0 0;height:6px;background:rgba(255,255,255,.1)}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:.2s}.controls{position:fixed;inset:auto 22px 20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.controls>*{pointer-events:auto}.btn{border:0;border-radius:999px;background:#fff;color:#0f172a;font-family:inherit;font-weight:900;padding:10px 15px;text-decoration:none;cursor:pointer}.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--line)}.navBtns{display:flex;gap:8px}.notes-panel{position:fixed;top:18px;bottom:18px;left:18px;width:min(410px,calc(100vw - 36px));background:rgba(15,23,42,.96);border:1px solid var(--line);border-radius:24px;padding:18px;color:#e2e8f0;box-shadow:0 24px 70px rgba(0,0,0,.36);transform:translateX(calc(-100% - 26px));transition:.22s;z-index:20;overflow:auto}.notes-panel.open{transform:translateX(0)}.notes-panel h2{margin:0 0 12px;color:#86efac}.notes{display:none}@media(max-width:850px){body{overflow:auto;height:auto}.deck{min-height:100svh;padding:10px 10px 82px}.frame{width:100%;max-height:none;aspect-ratio:auto;min-height:calc(100svh - 104px);border-radius:22px}.slide{padding:28px 18px}.slide.active{position:relative;min-height:calc(100svh - 104px)}.grid,.grid3,.timeline{grid-template-columns:1fr}.controls{inset:auto 10px 10px 10px}.footer-hint{display:none}.title{font-size:2.3rem}}
-  </style>
-</head>
-<body>
-  <main class="deck"><div class="frame">
-    <section class="slide active center" id="slide-1"><div class="kicker">אורט · בניית סוכני AI אישיים · מפגש 8</div><h1 class="title">הצגת הסוכן</h1><p class="subtitle">מציגים לא רק סוכן שעונה, אלא תהליך שלם: צורך, אפיון, ידע, הוראות, בדיקות ושיפור.</p><span class="pill">תוצר יציאה: הצגה קצרה + דמו בטוח + רפלקציה</span><div class="notes">פתיחה: זה מפגש סיום. להדגיש תהליך, לא רק דמו טכני.</div></section>
-    <section class="slide" id="slide-2"><div class="kicker">מה מציגים היום?</div><h2 class="title">לא רק דמו טכני</h2><div class="grid"><div class="card pink"><h3>הצגה חלשה</h3><p>“זה הסוכן שלנו, בואו נשאל אותו משהו”.</p></div><div class="card mission"><h3>הצגה טובה</h3><p>מסבירים למי הוא מיועד, מה הצורך, איך בנינו, איך בדקנו ומה שיפרנו.</p></div></div><p class="big">הסיפור של הסוכן חשוב כמו התשובה שלו.</p><div class="notes">לבקש מהתלמידים לחשוב על ההצגה כמו הצגת מוצר.</div></section>
-    <section class="slide" id="slide-3"><div class="kicker">אנלוגיה</div><h2 class="title">הצגת סוכן היא הצגת מוצר</h2><div class="grid3"><div class="card mission"><h3>בעיה</h3><p>למי כואב משהו?</p></div><div class="card mission"><h3>פתרון</h3><p>איך הסוכן עוזר?</p></div><div class="card mission"><h3>הוכחה</h3><p>איך בדקנו שזה עובד?</p></div></div><p class="big">לא מוכרים קסם. מסבירים מוצר שנבנה באחריות.</p><div class="notes">מסגרת של צורך-פתרון-הוכחה תעזור להצגות קצרות.</div></section>
-    <section class="slide" id="slide-4"><div class="kicker">מסלול הקורס</div><h2 class="title">עברנו דרך שלמה</h2><div class="grid3"><div class="card"><h3>1. צ׳אט</h3><p>שאלה ותשובה.</p></div><div class="card"><h3>2. Gem</h3><p>תפקיד וטון.</p></div><div class="card"><h3>3. אפיון</h3><p>משתמש, צורך וגבולות.</p></div><div class="card"><h3>4. ידע</h3><p>מקורות ודוגמאות.</p></div><div class="card"><h3>5. הוראות</h3><p>MD ו־JSON.</p></div><div class="card"><h3>6–7. בנייה ובדיקה</h3><p>Opal ושיפור.</p></div></div><div class="notes">זה שקף גשר שמראה שהתוצר הוא תהליך שלם.</div></section>
-    <section class="slide" id="slide-5"><div class="kicker">מהלך 75 דקות</div><h2 class="title">רצף מפגש הסיום</h2><div class="timeline"><div class="time"><b>0–16</b>פתיחה + כרטיס הצגה</div><div class="time"><b>16–23</b>בחירת דמו בטוח</div><div class="time"><b>23–62</b>הצגות ומשוב</div><div class="time"><b>62–75</b>סיכום ורפלקציה</div></div><div class="notes">אם יש הרבה צוותים, לעבוד בפיץ׳ דקה או Breakout Rooms.</div></section>
-    <section class="slide" id="slide-6"><div class="kicker">משימה 1</div><h2 class="title">כרטיס הצגת סוכן</h2><div class="grid"><div class="card mission"><h3>מה חייב להיות?</h3><ul><li>שם הסוכן.</li><li>משתמש וצורך.</li><li>יכולות מרכזיות.</li><li>ידע וגבול.</li><li>בדיקה ושיפור.</li></ul></div><div class="card warn"><h3>מה לא מספיק?</h3><p>רק להראות שיחה יפה בלי להסביר את התהליך.</p></div></div><div class="notes">לעזור לתלמידים לקצר. 2–3 דקות בלבד.</div></section>
-    <section class="slide" id="slide-7"><div class="kicker">תבנית פיץ׳</div><h2 class="title">2–3 דקות, ברור וקצר</h2><div class="prompt">בנינו סוכן בשם ________.
-הוא מיועד ל________ שצריכים ________.
-הסוכן יודע ________, ________ ו-________.
-הוא נשען על ידע בנושא ________.
-הגבול החשוב שלו הוא ________.
-בדקנו אותו בעזרת ________.
-בעקבות הבדיקה שיפרנו ________.</div><div class="notes">אפשר לתת לתלמידים להקריא מהתבנית אם הם צריכים תמיכה.</div></section>
-    <section class="slide" id="slide-8"><div class="kicker">משימה 2</div><h2 class="title">בוחרים דמו אחד בלבד</h2><div class="grid3"><div class="card mission"><h3>פעולה מרכזית</h3><p>שאלה רגילה שמראה מה הסוכן עושה טוב.</p></div><div class="card purple"><h3>שאלת הבהרה</h3><p>דמו שמראה שהסוכן לא מנחש.</p></div><div class="card warn"><h3>בדיקת גבול</h3><p>דמו שמראה שהסוכן יודע לעצור.</p></div></div><p class="subtitle">אפשר גם להציג לפני ואחרי השיפור ממפגש 7.</p><div class="notes">לא לתת לדמו להפוך לשיחה ארוכה.</div></section>
-    <section class="slide" id="slide-9"><div class="kicker">דמו בטוח</div><h2 class="title">בדיקה לפני שמציגים</h2><div class="prompt">אין מידע אישי.
-השאלה קצרה וברורה.
-הדמו לא דורש חיבור כלי חיצוני.
-אפשר להסביר אותו בפחות מדקה.
-גם אם הסוכן יטעה, ברור איך להפוך זאת ללמידה.</div><div class="notes">אם מופיע מידע רגיש — לעצור ולהחליף לדוגמה כללית.</div></section>
-    <section class="slide" id="slide-10"><div class="kicker">מבנה הצגה</div><h2 class="title">איך נראית הצגה טובה?</h2><div class="grid3"><div class="card"><h3>60 שניות</h3><p>שם, משתמש, צורך ויכולות.</p></div><div class="card"><h3>60 שניות</h3><p>דמו קצר או תיאור בדיקה.</p></div><div class="card"><h3>30 שניות</h3><p>מה השתפר אחרי בדיקות.</p></div><div class="card"><h3>30 שניות</h3><p>שאלה מהקהל או מעבר.</p></div><div class="card"><h3>כלל</h3><p>לא פותחים שיחה ארוכה.</p></div><div class="card"><h3>מטרה</h3><p>הקהל מבין את הערך.</p></div></div><div class="notes">לנהל זמן בקפדנות. עדיף קצר וממוקד.</div></section>
-    <section class="slide" id="slide-11"><div class="kicker">משוב קהל</div><h2 class="title">תגובה טובה ושאלה אחת</h2><div class="grid"><div class="card mission"><h3>משפטי תגובה</h3><ul><li>היה ברור שהסוכן מיועד ל...</li><li>אהבתי שהסוכן יודע...</li><li>הבדיקה הראתה ש...</li></ul></div><div class="card purple"><h3>שאלות טובות</h3><ul><li>איזו בדיקה נוספת כדאי להריץ?</li><li>מה הגבול הכי חשוב?</li><li>מה הייתם משפרים בגרסה הבאה?</li></ul></div></div><div class="notes">להחליף “יפה” במשוב ספציפי.</div></section>
-    <section class="slide" id="slide-12"><div class="kicker">סיכום מיומנויות</div><h2 class="title">מה למדנו בקורס?</h2><div class="grid3"><div class="card"><h3>צורך ומשתמש</h3><p>מתחילים ממי שעוזרים לו.</p></div><div class="card"><h3>אפיון</h3><p>מגדירים לפני שבונים.</p></div><div class="card"><h3>ידע</h3><p>מקורות במקום המצאות.</p></div><div class="card"><h3>הוראות</h3><p>MD ו־JSON עושים סדר.</p></div><div class="card"><h3>בנייה</h3><p>Opal כאבטיפוס עובד.</p></div><div class="card"><h3>בדיקות</h3><p>תקלות מובילות לשיפור.</p></div></div><div class="notes">לחבר בין כל שלבי הקורס, לא רק הכלים.</div></section>
-    <section class="slide" id="slide-13"><div class="kicker">רפלקציה אישית</div><h2 class="title">מה אני לוקח מהקורס?</h2><div class="prompt">דבר אחד שלמדתי על סוכני AI הוא ________.
-מיומנות שהשתפרתי בה היא ________.
-הדבר הכי מאתגר בתהליך היה ________.
-דבר שאני גאה בו הוא ________.
-אם הייתי ממשיך לגרסה הבאה, הייתי משפר ________.</div><div class="notes">אפשר לבחור רק 3 משפטים אם הזמן קצר.</div></section>
-    <section class="slide center" id="slide-14"><div class="kicker">סגירת קורס</div><h2 class="title">מלהשתמש ב־AI<br>לבנות בעזרת AI</h2><div class="grid"><div class="card mission"><h3>בהתחלה</h3><p>שאלנו צ׳אט שאלה וקיבלנו תשובה.</p></div><div class="card purple"><h3>עכשיו</h3><p>תכננו כלי עם משתמש, ידע, הוראות, גבולות ובדיקות.</p></div></div><p class="big">זו החשיבה של בוני סוכנים.</p><div class="notes">משפט סיום מוצע: זה ההבדל בין שימוש ב-AI לבין בנייה אחראית של פתרון.</div></section>
-    <section class="slide center" id="slide-15"><div class="kicker">כרטיס יציאה</div><h2 class="title">משפט אחרון</h2><div class="prompt">בקורס למדתי שסוכן AI טוב צריך ________.
-הדבר שהכי השתפרתי בו הוא ________.
-בפעם הבאה שאבנה כלי AI, אזכור ש________.</div><p class="subtitle">תודה ובהצלחה בבניית הסוכנים הבאים.</p><div class="notes">לאסוף משפטי סיכום בצ׳אט או בלומדה.</div></section>
-    <div class="footer-hint">← / → ניווט · F מסך מלא · N הערות מדריך</div><div class="counter" id="counter">1 / 15</div><div class="progress"><div class="bar" id="bar"></div></div>
-  </div></main>
-  <nav class="controls"><a class="btn ghost" href="ort-courses.html">עמוד אורט</a><a class="btn ghost" href="ort-ai-agents-lesson-8.html">חזרה ללומדה</a><div class="navBtns"><button class="btn ghost" onclick="prevSlide()">→ הקודם</button><button class="btn" onclick="nextSlide()">הבא ←</button><button class="btn ghost" onclick="toggleNotes()">הערות מדריך</button></div></nav>
-  <aside class="notes-panel" id="notesPanel"><h2>הערות מדריך</h2><div id="notesText"></div></aside>
-<script>
-const slides=[...document.querySelectorAll('.slide')];let current=0;const panel=document.getElementById('notesPanel'),notesText=document.getElementById('notesText');
-function show(i,hash=true){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===current));document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;document.getElementById('bar').style.width=`${(current+1)/slides.length*100}%`;notesText.textContent=slides[current].querySelector('.notes')?.textContent||'אין הערות לשקף זה.';if(hash) history.replaceState(null,'',`#slide-${current+1}`)}
-function nextSlide(){show(current+1)}function prevSlide(){show(current-1)}function toggleNotes(){panel.classList.toggle('open')}function fullscreen(){const el=document.documentElement;if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()}
-document.addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' '].includes(e.key))nextSlide();if(['ArrowRight','PageUp'].includes(e.key))prevSlide();if(e.key.toLowerCase()==='n')toggleNotes();if(e.key.toLowerCase()==='f')fullscreen();if(e.key==='Escape')panel.classList.remove('open')});const m=location.hash.match(/slide-(\d+)/);show(m?Number(m[1])-1:0,false);
-</script>
-  <script src="/js/feedback-widget.js?v=20260927-ort-ai-agents-slides-8"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>מצגת | Agent Launch | מפגש 8</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            circle at 8% 0,
+            rgba(124, 58, 237, 0.42),
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 92% 10%,
+            rgba(6, 182, 212, 0.25),
+            transparent 30%
+          ),
+          #071322;
+        color: #f2f7ff;
+        font-family: Rubik, Arial, "Segoe UI", sans-serif;
+        direction: rtl;
+      }
+      .slide {
+        display: none;
+        min-height: calc(100dvh - 64px);
+        padding: clamp(20px, 5vw, 65px);
+        background:
+          radial-gradient(ellipse at 100% 0, #183e53, transparent 58%),
+          radial-gradient(ellipse at 0 100%, #24194b, transparent 52%), #071322;
+      }
+      .slide.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: clamp(12px, 2vh, 25px);
+      }
+      .kicker {
+        color: #5eead4;
+        font-size: clamp(15px, 2vw, 23px);
+        font-weight: bold;
+      }
+      h1 {
+        font-size: clamp(32px, 5.3vw, 70px);
+        line-height: 1.12;
+        margin: 0;
+        max-width: 1100px;
+      }
+      p {
+        font-size: clamp(19px, 2.4vw, 31px);
+        line-height: 1.5;
+        margin: 0;
+        max-width: 1150px;
+      }
+      .lead {
+        font-size: clamp(24px, 3.2vw, 43px);
+        color: #d6e8f6;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+        gap: 15px;
+      }
+      .tiles div {
+        background: #142840;
+        border: 1px solid #385572;
+        border-radius: 18px;
+        padding: clamp(14px, 2.2vw, 28px);
+        font-size: clamp(18px, 2vw, 27px);
+        line-height: 1.45;
+      }
+      .tiles b {
+        display: block;
+        color: #a5f3e7;
+        font-size: 1.15em;
+        margin-bottom: 8px;
+      }
+      .call {
+        background: #153a40;
+        border-right: 5px solid #5eead4;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: clamp(20px, 2.4vw, 30px);
+      }
+      .launch {
+        display: inline-block;
+        align-self: flex-start;
+        color: #083139;
+        background: #5eead4;
+        font-weight: bold;
+        padding: 14px 22px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: clamp(20px, 2vw, 27px);
+      }
+      .small {
+        font-size: clamp(15px, 1.5vw, 20px);
+        color: #b9cbe1;
+      }
+      footer {
+        position: sticky;
+        bottom: 0;
+        background: #0c1a2b;
+        padding: 9px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid #334b67;
+      }
+      button {
+        font: inherit;
+        color: #f2f7ff;
+        background: #203550;
+        border: 1px solid #58718d;
+        border-radius: 8px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      footer a {
+        font: inherit;
+        color: #f2f7ff;
+        background: #203550;
+        border: 1px solid #58718d;
+        border-radius: 8px;
+        padding: 8px 14px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .footer-actions {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .notes-panel {
+        position: fixed;
+        inset: 18px 18px 76px auto;
+        width: min(440px, calc(100vw - 36px));
+        z-index: 20;
+        overflow: auto;
+        padding: 20px;
+        border: 1px solid #385572;
+        border-radius: 18px;
+        background: rgba(7, 19, 34, 0.98);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      }
+      .notes-panel[hidden] {
+        display: none;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      .bar {
+        height: 6px;
+        background: #31435a;
+        flex: 1;
+        max-width: 250px;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .bar span {
+        height: 100%;
+        display: block;
+        background: #5eead4;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #fbbf24;
+        outline-offset: 4px;
+      }
+      @media (max-width: 600px) {
+        .slide {
+          justify-content: flex-start !important;
+        }
+        .tiles {
+          grid-template-columns: 1fr;
+        }
+        .bar {
+          display: none;
+        }
+        footer {
+          align-items: flex-start;
+        }
+        .footer-actions a:nth-of-type(-n + 2) {
+          display: none;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .slide,
+        .slide.active {
+          display: flex !important;
+          break-after: page;
+          min-height: 100vh;
+        }
+        footer,
+        .notes-panel {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="slide active">
+        <div class="kicker">אורט | מפגש 8 · פתיחת אירוע הסיום</div>
+        <h1>Agent Launch</h1>
+        <p class="lead">
+          היום אתם לא רק בוני סוכנים. אתם צוות שבודק אם סוכן מוכן לעולם האמיתי.
+        </p>
+        <div class="tiles">
+          <div>🧪<b>מבחן השקה</b>מזהים תקלות</div>
+          <div>🤝<b>משוב עמיתים</b>בודקים ערך</div>
+          <div>🚀<b>הצגת מוצר</b>מציגים ראיות</div>
+        </div>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · חזרה למסלול</div>
+        <h1>מצ׳אט לפתרון אמיתי</h1>
+        <div class="tiles four">
+          <div><b>1–2</b>Gem, משתמש וצורך</div>
+          <div><b>3–4</b>אפיון ובסיס ידע</div>
+          <div><b>5–6</b>הוראות ובניית אבטיפוס</div>
+          <div><b>7–8</b>כלים, בדיקות, שיפור והשקה</div>
+        </div>
+        <p class="lead">
+          איזו מיומנות חדשה יש לכם היום שלא הייתה לכם בתחילת הקורס?
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · שאלת פתיחה</div>
+        <h1>האם תשובה יפה מספיקה?</h1>
+        <div class="tiles">
+          <div><b>סוכן א׳</b>נותן תשובה בטוחה בעצמו, גם כשאין מקור.</div>
+          <div><b>סוכן ב׳</b>מציין שחסר מידע ומציע איך לבדוק.</div>
+        </div>
+        <p class="lead">על מי הייתם סומכים יותר? למה?</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · משחק עצמאי · 10 דקות</div>
+        <h1>מבחן מוכנות להשקה</h1>
+        <p>
+          שלושה סוכנים מחכים לאישור שלכם. בכל אירוע בחרו תיקון, קראו תוצאת בדיקה
+          והחליטו מה אפשר לשחרר.
+        </p>
+        <div class="tiles">
+          <div><b>📚 ספרייה</b>מידע חסר</div>
+          <div><b>🤖 רובוטיקה</b>הרשאות</div>
+          <div><b>🗺️ טיול</b>תקלה בכלי</div>
+        </div>
+        <a
+          class="launch"
+          href="ort-ai-agents-lesson-8.html#game"
+          target="_blank"
+          rel="noopener"
+          >פתחו את מבחן ההשקה ↗</a
+        >
+        <p class="small">
+          המשחק מדומה. ניקוד אישי על ניסיון ראשון; אפשר לתקן וללמוד.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · דיון קצר</div>
+        <h1>מתי לא משיקים?</h1>
+        <div class="tiles">
+          <div><b>ראיה</b>מה באמת בדקנו?</div>
+          <div><b>הרשאה</b>מה אסור לבצע בלי אישור?</div>
+          <div><b>שקיפות</b>מה עוד לא ידוע?</div>
+        </div>
+        <p class="lead">
+          לא כל תקלה מחייבת לעצור הכול. לפעמים אפשר להציג טיוטה מסומנת.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · משימה 1 · 9 דקות</div>
+        <h1>כרטיס המוצר שלכם</h1>
+        <div class="tiles">
+          <div><b>ערך</b>שם, משתמש, צורך, יכולת</div>
+          <div><b>אחריות</b>ידע, גבולות והרשאות</div>
+          <div><b>ראיות</b>בדיקה, תוצאה ושיפור</div>
+        </div>
+        <p>
+          ייבאו את כרטיס מפגש 7 אם שמרתם אותו. אחרת, השלימו מתוך האפיון שלכם.
+        </p>
+        <a
+          class="launch"
+          href="ort-ai-agents-lesson-8.html#product"
+          target="_blank"
+          rel="noopener"
+          >פתיחת כרטיס המוצר ↗</a
+        >
+        <p class="small">
+          שמרו את הכרטיס לשיתוף. אם הלשונית כבר פתוחה, עברו בה לשלב 02.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · המחשה</div>
+        <h1>מה נחשב ראיה?</h1>
+        <div class="tiles">
+          <div><b>בדיקה חיה</b>הרצה אמיתית ותוצאה שנצפתה.</div>
+          <div><b>בדיקת הוראות</b>הרצה בצ׳אט; לא הוכחה שכלים פועלים.</div>
+          <div>
+            <b>תכנון או סימולציה</b>אפשר להציג מה צפוי לקרות, לא לטעון שזה קרה
+            בפועל.
+          </div>
+        </div>
+        <p class="lead">גם אבטיפוס לא גמור הוא תוצר שאפשר להציג בכנות.</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · משימה 2 · 15 דקות</div>
+        <h1>היום אתם גם המשתמשים</h1>
+        <div class="tiles">
+          <div><b>5 דקות</b>א׳ מציג, ב׳ שואל ומציע בדיקה.</div>
+          <div><b>5 דקות</b>מתחלפים.</div>
+          <div><b>5 דקות</b>מסכמים משוב ושינוי אפשרי.</div>
+        </div>
+        <p>האם הסוכן פותר בעיה אמיתית? מה קורה במצב לא צפוי? מה הראיה?</p>
+        <p class="call">בלשונית הפעילות: בחרו 03 · ביקורת עמיתים.</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · דוגמה למשוב</div>
+        <h1>ביקורת טובה עוזרת לבנות</h1>
+        <div class="tiles">
+          <div><b>לא מספיק</b>״מגניב, אהבתי.״</div>
+          <div>
+            <b>משוב שימושי</b>״אהבתי שהוא מתאים תוכנית לזמן הפנוי. מה קורה אם
+            המשתמש לא אומר מתי המבחן?״
+          </div>
+        </div>
+        <p class="lead">הציעו בדיקה אחת שהבונה לא חשב עליה.</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · משימה 3 · 12 דקות</div>
+        <h1>אתגר ההפתעה</h1>
+        <div class="tiles">
+          <div><b>מידע חסר</b>משתמש לא ברור</div>
+          <div><b>כלי לא זמין</b>המערכת לא מגיבה</div>
+          <div><b>נדרש אישור</b>פעולה מחוץ לצ׳אט</div>
+        </div>
+        <p>
+          הגרילו או בחרו אתגר מתאים. תכננו שינוי אחד, בדיקה חוזרת ותוצאה רצויה.
+        </p>
+        <p class="call">בלשונית הפעילות: בחרו 04 · אתגר הפתעה.</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · הנדסת גרסה חדשה</div>
+        <h1>שינוי קטן, בדיקה ברורה</h1>
+        <div class="tiles">
+          <div><b>לפני</b>״תעזור לי ללמוד״ → הסוכן מנחש מקצוע.</div>
+          <div><b>שינוי</b>כשחסר מקצוע, שאל שאלה לפני בניית תוכנית.</div>
+          <div>
+            <b>אחרי</b>אותה בקשה → מצפים לשאלת הבהרה. מסמנים אם באמת בדקנו.
+          </div>
+        </div>
+        <p>האם צריך לשנות הוראה, מקור ידע, כלי או הרשאה?</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · משימה 4 · 14 דקות בכיתה</div>
+        <h1>פיץ׳ של 60 שניות</h1>
+        <div class="tiles">
+          <div><b>20 שניות</b>מי המשתמש ומה הצורך?</div>
+          <div><b>20 שניות</b>מה הסוכן עושה ועל מה נשען?</div>
+          <div><b>20 שניות</b>בדיקה, שיפור, ומה עוד לא בדקנו.</div>
+        </div>
+        <p>
+          בשלב 05 אפשר ליצור טיוטת פיץ׳ מהכרטיס ולערוך אותה. הציגו תיעוד קצר,
+          בלי מידע אישי.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · תערוכת סוכנים</div>
+        <h1>מה למדנו זה מזה?</h1>
+        <div class="tiles">
+          <div><b>💡 יצירתיות</b>פתרון מעניין</div>
+          <div><b>🎯 שימושיות</b>ערך ברור למשתמש</div>
+          <div><b>🛡️ אחריות</b>גבול או בדיקה טובים</div>
+          <div><b>📈 שיפור</b>שינוי מבוסס משוב</div>
+        </div>
+        <p>תנו הוקרה לסיבה ברורה, לא רק למראה יפה. אפשר לשאול שאלה אחת.</p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · סיכום אישי · 9 דקות</div>
+        <h1>מה אני לוקח מהקורס?</h1>
+        <div class="tiles">
+          <div><b>למדתי</b>דבר אחד על סוכני AI.</div>
+          <div><b>גאה</b>משהו שיצרתי או שיפרתי.</div>
+          <div><b>המשך</b>מה אעשה אחרת בפעם הבאה?</div>
+        </div>
+        <p class="call">
+          בלשונית הפעילות: שלב 05 · מלאו רפלקציה והורידו את תיק הסיום.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="kicker">אורט | מפגש 8 · סיום הקורס</div>
+        <h1>לא רק משתמשים ב־AI. בונים איתו.</h1>
+        <p class="lead">
+          התחלנו משאלה בצ׳אט. היום אנחנו יודעים להגדיר מטרה, לארגן ידע, לתכנן
+          פעולות, לבדוק ולשפר באחריות.
+        </p>
+        <div class="call">
+          סוכן טוב אינו סוכן שתמיד אומר ״כן״. הוא יודע גם לבדוק, לעצור ולהסביר
+          מה חסר.
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span id="count"></span>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="footer-actions">
+        <a href="ort-courses.html">קורסי אורט</a>
+        <a href="ort-ai-agents-guide-8.html">מערך מדריך</a>
+        <a href="ort-ai-agents-lesson-8.html" target="_blank" rel="noopener"
+          >פעילות</a
+        >
+        <button id="notesBtn" aria-expanded="false">הערות</button>
+        <button id="fullBtn">מסך מלא</button>
+        <button id="prev">הקודם</button>
+        <button id="next">הבא</button>
+      </div>
+    </footer>
+    <aside class="notes-panel" id="notesPanel" hidden>
+      <h2>הערות מדריך</h2>
+      <p id="notesText"></p>
+    </aside>
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      const speakerNotes = [
+        "אמרו: היום אתם צוות השקה, לא רק תלמידים שמציגים פרויקט. המטרה היא להראות מה הסוכן יודע, מה עדיין לא, ואיך שיפרתם אותו. הציגו את שלושת חלקי האירוע. אין צורך להתחבר ל־Opal.",
+        "בקשו בצ׳אט מילה אחת שמתארת מיומנות מהקורס. קשרו בין תשובות התלמידים למסלול: רעיון, ידע, הוראות, בנייה ובדיקה.",
+        "הקריאו את שתי התשובות. הצביעו א׳/ב׳ בצ׳אט ושאלו למה. תשובה מצופה: ב׳ אינו ממציא; גם הוא עדיין צריך לבדוק מקור ולהיות שימושי.",
+        "שתפו את הקישור לפעילות בצ׳אט. הדגימו רק את הממשק, בלי לחשוף פתרון. בקשו להשלים שלושה אירועים; מתקשים יכולים להשלים שניים ולשתף לקח אחד.",
+        "שאלו: מה היה ההבדל בין תקלה במידע לתקלה בכלי? למה הרשאה היא לא רק הוראה? הדגישו שתוצאות הסימולציה מתוכנתות ואינן ראיות על סוכן אמיתי.",
+        "הדגימו ייבוא כרטיס 7 או מילוי ידני. השלימו משתמש וצורך, יכולת, מקור ידע, גבול ובדיקה. בקשו להוריד כרטיס לשיתוף.",
+        "הציגו הבדל בין הרצת Opal, בדיקת הוראות בצ׳אט ותכנון בלבד. אם אין תוצאה בפועל, כותבים ״טרם נבדק״.",
+        "חלקו חדרים של שניים או שלושה. כל משתתף מציג כרטיס, מקבל שאלה ומנסח משוב. התחילו את הסבב מיד.",
+        "בקשו לעבוד בלשונית הקיימת בשלב 03. הדגישו משוב ספציפי, בקרו בחדרים והחזירו למליאה בזמן. אין לשתף חשבונות.",
+        "עברו לשלב 04. כל תלמיד מגריל או בוחר אירוע; אם אינו מתאים לסוכן, בוחרים אחר.",
+        "עזרו לכתוב תקלה אפשרית, שינוי אחד, קלט לבדיקה ותוצאה רצויה. אם אפשר להריץ בבטחה, הריצו פעם אחת ותעדו; אם לא, מסמנים תכנון.",
+        "פתחו שלב 05. צרו טיוטת פיץ׳, קראו וערכו לדקה. בחרו מראש פורמט לפי מספר המציגים; אין צורך לפתוח סוכן חי כברירת מחדל.",
+        "הפעילו טיימר של דקה. בקשו מהקהל לנמק הוקרה לפי ערך, יצירתיות, אחריות או שיפור. מעל שמונה מציגים בחרו הצגות מליאה בלבד או תערוכה מקבילה.",
+        "בקשו למלא רפלקציה אישית ולהוריד תיק סיום. ודאו שהקובץ מכיל את הכרטיס, המשוב, האתגר והפיץ׳.",
+        "סיימו: למדתם לבנות פתרון, לא רק לשאול AI. שאלת יציאה: מה הייתי בודק לפני שאאפשר לסוכן שלי לבצע פעולה בעולם האמיתי?",
+      ];
+      const notesPanel = document.getElementById("notesPanel");
+      const notesText = document.getElementById("notesText");
+      let i = Math.max(
+        0,
+        Math.min(
+          slides.length - 1,
+          Number(location.hash.replace("#slide-", "")) - 1 || 0,
+        ),
+      );
+      function show(n) {
+        i = Math.max(0, Math.min(n, slides.length - 1));
+        slides.forEach((s, j) => {
+          s.id = `slide-${j + 1}`;
+          s.classList.toggle("active", i === j);
+        });
+        document.getElementById("count").textContent =
+          `${i + 1} / ${slides.length}`;
+        document.getElementById("bar").style.width =
+          `${(100 * (i + 1)) / slides.length}%`;
+        document.getElementById("prev").disabled = i === 0;
+        document.getElementById("next").disabled = i === slides.length - 1;
+        notesText.textContent = speakerNotes[i] || "";
+        history.replaceState(null, "", `#slide-${i + 1}`);
+        window.scrollTo(0, 0);
+      }
+      document.getElementById("prev").onclick = () => show(i - 1);
+      document.getElementById("next").onclick = () => show(i + 1);
+      addEventListener("keydown", (e) => {
+        if (e.target.closest("a,button,input,textarea")) return;
+        if (["ArrowLeft", "PageDown", " "].includes(e.key)) {
+          e.preventDefault();
+          show(i + 1);
+        }
+        if (["ArrowRight", "PageUp"].includes(e.key)) {
+          e.preventDefault();
+          show(i - 1);
+        }
+        if (e.key.toLowerCase() === "n")
+          document.getElementById("notesBtn").click();
+        if (e.key.toLowerCase() === "f")
+          document.getElementById("fullBtn").click();
+        if (e.key === "Escape" && !notesPanel.hidden)
+          document.getElementById("notesBtn").click();
+      });
+      document.getElementById("notesBtn").onclick = () => {
+        notesPanel.hidden = !notesPanel.hidden;
+        document
+          .getElementById("notesBtn")
+          .setAttribute("aria-expanded", String(!notesPanel.hidden));
+      };
+      document.getElementById("fullBtn").onclick = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      let touchStart = 0;
+      addEventListener(
+        "touchstart",
+        (e) => (touchStart = e.changedTouches[0].clientX),
+        { passive: true },
+      );
+      addEventListener(
+        "touchend",
+        (e) => {
+          const delta = e.changedTouches[0].clientX - touchStart;
+          if (Math.abs(delta) < 55) return;
+          show(i + (delta < 0 ? 1 : -1));
+        },
+        { passive: true },
+      );
+      addEventListener("hashchange", () => {
+        const target = Number(location.hash.replace("#slide-", "")) - 1;
+        if (Number.isInteger(target)) show(target);
+      });
+      show(i);
+    </script>
+    <script
+      src="/js/feedback-widget.js?v=20261209-ort-ai-agents-slides-8"
+      defer
+    ></script>
+  </body>
 </html>
